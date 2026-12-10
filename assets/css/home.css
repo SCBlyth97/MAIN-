@@ -294,10 +294,9 @@
 }
 
 
-/* ---------------- LAB SHOWS (pinned scenes) ---------------- */
-.show { position: relative; height: 260vh; }
-.show-pi { height: 200vh; }
-.show-pin { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+/* ---------------- LAB SHOWS (self-running scenes) ---------------- */
+.show { position: relative; }
+.show-pin { position: relative; min-height: min(100svh, 860px); padding: clamp(4rem, 9vh, 7rem) 0; display: flex; align-items: center; overflow: hidden; }
 .show-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .show-title { font-family: var(--f-display); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(2.4rem, 5vw, 4.6rem); margin: 1rem 0 1.2rem; }
 .show-copy > p:not(.mono) { color: var(--ink-2); max-width: 46ch; }
@@ -367,10 +366,10 @@
 .pi-key { list-style: none; margin-top: 2rem; display: flex; gap: 1.6rem; text-transform: none; letter-spacing: 0.02em; }
 .pi-key li { display: flex; align-items: center; gap: 0.5rem; }
 .pi-key i { width: 10px; height: 10px; border-radius: 50%; }
-.k-ok { background: var(--ink); } .k-no { background: #ff5a4e; box-shadow: 0 0 10px #ff5a4e; }
+.k-ok { background: var(--ink); } .k-no { background: #ff5a4e; box-shadow: 0 0 10px #ff5a4e; } .k-atk { background: #ffa42b; box-shadow: 0 0 10px #ffa42b; }
 
 @media (max-width: 860px) {
-  .show { height: 230vh; }
+  .show-pin { min-height: 0; padding: 4rem 0; }
   .show-grid { grid-template-columns: 1fr; gap: 1.2rem; }
   .show-title { font-size: clamp(1.9rem, 8vw, 2.6rem); margin: 0.5rem 0 0.6rem; }
   .show-copy > p:not(.mono) { font-size: 0.92rem; }
@@ -384,11 +383,9 @@
   .script-body p { padding-left: 1.9rem; margin-bottom: 0.5rem; }
   .show-note { display: none; }
   .pi-canvas { height: 46vh; }
-  .pi-key { margin-top: 0.8rem; }
+  .pi-key { margin-top: 0.8rem; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .show { height: auto; }
-  .show-pin { position: relative; height: auto; padding: 5rem 0; }
 }
 .who { opacity: 0; transform: scale(0.4); transition: opacity 0.4s, transform 0.5s var(--ease); }
 .show-fb.combined .who { opacity: 1; transform: none; }

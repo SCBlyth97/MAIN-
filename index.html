@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css?v=5" />
-  <link rel="stylesheet" href="assets/css/home.css?v=5" />
+  <link rel="stylesheet" href="assets/css/site.css?v=6" />
+  <link rel="stylesheet" href="assets/css/home.css?v=6" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -216,24 +216,25 @@
         </div>
       </div>
 
-      <!-- LAB 02: Pi-hole (pinned, live canvas) -->
+      <!-- LAB 02: Pi-hole (live canvas) -->
       <div class="show show-pi" data-show>
         <div class="show-pin">
           <div class="wrap show-grid">
             <div class="show-copy">
               <p class="mono"><span class="acid">Lab 02</span> <span class="sep">/</span> Homelab</p>
-              <h3 class="show-title">A Raspberry Pi that eats ads</h3>
-              <p>A tiny server on my desk running Pi-hole, so every device on the network gets ads and trackers blocked before they load. It also hosts my own dashboards.</p>
+              <h3 class="show-title">A Raspberry Pi that bins ads</h3>
+              <p>Everything coming into my home network goes through a tiny server on my desk first. Pi-hole throws ads and trackers in the bin before they reach my phone, laptop or TV. It blocks known phishing and malware domains too, so it doubles as a first line of defence against network attacks. It also hosts my own dashboards.</p>
               <ul class="pi-key mono">
-                <li><i class="k-ok"></i>allowed through</li>
-                <li><i class="k-no"></i>blocked at the Pi</li>
+                <li><i class="k-ok"></i>let through</li>
+                <li><i class="k-no"></i>ads binned</li>
+                <li><i class="k-atk"></i>attacks stopped</li>
               </ul>
             </div>
             <div class="show-visual">
-              <canvas class="pi-canvas" aria-label="Animation: requests from a phone, laptop and TV flow to the Raspberry Pi; ad and tracker requests are blocked and shatter, normal requests pass to the internet"></canvas>
+              <canvas class="pi-canvas" aria-label="Animation: traffic from the internet flows into the Raspberry Pi; ads, trackers and malicious domains drop into a bin, clean traffic passes on to a phone, laptop and TV"></canvas>
             </div>
           </div>
-          <div class="show-progress" aria-hidden="true"><i></i></div>
+          
         </div>
       </div>
 
@@ -331,7 +332,7 @@
   </footer>
 
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/site.js?v=5"></script>
-  <script src="assets/js/home.js?v=5"></script>
+  <script src="assets/js/site.js?v=6"></script>
+  <script src="assets/js/home.js?v=6"></script>
 </body>
 </html>
