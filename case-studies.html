@@ -3,358 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Case Studies — Stanley Blyth</title>
+  <title>MAPO case study · Stanley Blyth</title>
+  <meta name="description" content="How Stanley Blyth automated a four-person month into one upload and designed a 90-day trial that converted around 70% of demo users at MAPO Software Solutions." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="MAPO case study · Stanley Blyth" />
+  <meta property="og:image" content="https://stanleyblyth.com/assets/img/og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-
-  <style>
-    /* ══════════════════════════════════════════
-       CASE STUDIES PAGE — inline styles
-       ══════════════════════════════════════════ */
-
-    .detail-nav {
-      position: sticky;
-      top: 62px;
-      z-index: 100;
-      background: rgba(245, 240, 235, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(176,125,78,0.12);
-      padding: 0 4rem;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      gap: 2.4rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .detail-nav::-webkit-scrollbar { display: none; }
-
-    html.dark .detail-nav {
-      background: rgba(35, 24, 16, 0.95);
-    }
-
-    .detail-nav a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      opacity: 0.4;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-      transition: opacity 0.2s, color 0.2s, box-shadow 0.2s;
-      flex-shrink: 0;
-    }
-
-    .detail-nav a:hover { opacity: 1; color: var(--clay); }
-    .detail-nav a.active { opacity: 1; color: var(--clay); box-shadow: inset 0 -2px 0 var(--clay); }
-
-    .detail-sections {
-      border-top: 3px solid rgba(176,125,78,0.1);
-    }
-
-    .detail-section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 5rem 4rem 5.5rem;
-      border-bottom: 1px solid rgba(176,125,78,0.12);
-    }
-
-    .detail-section:last-child { border-bottom: none; }
-
-    .detail-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--clay);
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
-    }
-
-    .detail-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 20px;
-      height: 1px;
-      background: var(--clay);
-    }
-
-    .detail-heading {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 4vw, 2.9rem);
-      font-weight: 300;
-      color: var(--ink);
-      line-height: 1.15;
-      margin-bottom: 0.4rem;
-    }
-
-    .detail-heading em {
-      font-style: italic;
-      color: var(--clay);
-    }
-
-    .detail-org {
-      font-family: 'Jost', sans-serif;
-      font-size: 0.88rem;
-      color: var(--ink);
-      opacity: 0.45;
-      margin-bottom: 3rem;
-    }
-
-    .detail-text {
-      font-size: 0.95rem;
-      line-height: 1.85;
-      color: var(--ink);
-      opacity: 0.78;
-      margin-bottom: 1.5rem;
-    }
-
-    .detail-subhead {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--clay);
-      margin-top: 3rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .detail-highlights {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .detail-highlights li {
-      font-size: 0.95rem;
-      line-height: 1.8;
-      color: var(--ink);
-      opacity: 0.82;
-      padding-left: 1.5rem;
-      position: relative;
-    }
-
-    .detail-highlights li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--clay);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-    }
-
-    .detail-pullquote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-      font-weight: 300;
-      font-style: italic;
-      color: var(--clay);
-      border-left: 2px solid var(--clay);
-      padding: 1rem 1.5rem;
-      margin: 2.5rem 0;
-      opacity: 0.85;
-      line-height: 1.55;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      .detail-section { padding: 4rem 2.5rem 4.5rem; }
-      .detail-nav { padding: 0 2.5rem; }
-    }
-
-    @media (max-width: 768px) {
-      .detail-section { padding: 3.5rem 1.5rem 4rem; }
-      .detail-nav { padding: 0 1.5rem; gap: 1.6rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- NAV -->
-  <nav>
-    <a href="index.html" class="nav-logo">Stanley Blyth</a>
+  <nav class="nav" aria-label="Main">
+    <a href="./" class="nav-logo" aria-label="Stanley Blyth, home">SB<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="career.html">Career</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="./#squiggle">Story</a></li>
+      <li><a href="./#lab">Lab</a></li>
+      <li class="hide-sm"><a href="career.html">Career</a></li>
+      <li><a href="./#contact">Contact</a></li>
     </ul>
-    <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">&#9681; Dark</button>
-    <button class="nav-burger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
   </nav>
 
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-    <p class="page-eyebrow">Stanley Blyth · Case Studies</p>
-    <h1 class="page-title">The full story: <em>MAPO Software Solutions</em></h1>
-    <p class="page-sub">Two wins, one promotion, and everything that needed doing alongside them.</p>
-  </div>
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="mono reveal">Case study <span style="color:var(--ink-3)">/</span> MAPO Software Solutions <span style="color:var(--ink-3)">/</span> 2023</p>
+        <h1 class="split" aria-label="Two wins and a promotion.">
+          <span class="line"><span>Two wins</span></span>
+          <span class="line"><span>and a</span></span>
+          <span class="line"><span>promotion<span class="acid">.</span></span></span>
+        </h1>
+        <p class="lede reveal">Six months at an automotive software start-up in Pretoria. Hired as a data clerk, promoted inside a month, then rebuilt how the company sold.</p>
+      </div>
+    </header>
 
-  <!-- Sticky sub-nav -->
-  <nav class="detail-nav" aria-label="Case studies navigation">
-    <a href="#context">Context</a>
-    <a href="#automation">Win 01 · Automation</a>
-    <a href="#strategy">Win 02 · Strategy</a>
-    <a href="#operations">Supporting work</a>
-  </nav>
+    <section class="block">
+      <div class="wrap block-grid">
+        <p class="mono">Context</p>
+        <div class="prose reveal">
+          <h2>A small team moving fast.</h2>
+          <p>MAPO built fleet management and Total Cost of Ownership software for automotive dealers and OEMs. Clients were dealership groups across South Africa, with OEM relationships spanning Ford, Mercedes, the Stellantis group, Jaguar Land Rover, Volkswagen, Renault and others.</p>
+          <p>The product worked. The company was small, so job descriptions were loose and everyone did whatever needed doing.</p>
+        </div>
+      </div>
+    </section>
 
-  <div class="detail-sections">
+    <section class="block">
+      <div class="wrap block-grid">
+        <p class="mono">Win 01 <span style="color:var(--ink-3)">/</span> Automation</p>
+        <div class="prose">
+          <h2 class="reveal">Four people, one month. Then one file.</h2>
+          <div class="big-stat reveal">
+            <div><b>12,000</b><span>manual data inputs per cycle, before</span></div>
+            <div><b>69</b><span>after the first fix</span></div>
+            <div><b>1 upload</b><span>after linking the software to the files</span></div>
+          </div>
+          <h3 class="reveal">The problem</h3>
+          <p class="reveal">Each cycle, OEMs sent Excel files listing parts and prices. Every manufacturer used a different format. Four people spent a whole month cross-referencing those files against existing records to find which parts hadn't been replaced yet, about 12,000 data points, all by hand.</p>
+          <h3 class="reveal">What I did</h3>
+          <p class="reveal">I used AI to prototype the Excel formula logic for the cross-referencing. That took the manual inputs from roughly 12,000 to 69. Then I removed most of what was left by linking the software to read the incoming files directly, whatever their layout.</p>
+          <p class="reveal">One person uploading a file replaced four people working for a month.</p>
+          <blockquote class="reveal">I automated myself out of my original job. My manager promoted me.</blockquote>
+          <ul class="reveal">
+            <li><strong>Cross-referencing automated:</strong> incoming OEM files compared against records, only unreplaced parts carried forward.</li>
+            <li><strong>Format-agnostic:</strong> reads every OEM's file structure without manual reformatting.</li>
+            <li><strong>Built in the first month,</strong> leading to promotion to account manager.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <!-- CONTEXT -->
-    <div class="detail-section reveal" id="context">
-      <p class="detail-eyebrow">February 2023 · South Africa</p>
-      <h2 class="detail-heading">Account Manager, <em>early stage</em></h2>
-      <p class="detail-org">MAPO Software Solutions</p>
+    <section class="block">
+      <div class="wrap block-grid">
+        <p class="mono">Win 02 <span style="color:var(--ink-3)">/</span> Strategy</p>
+        <div class="prose">
+          <h2 class="reveal">The 90-day trial. 70% conversion.</h2>
+          <div class="big-stat reveal">
+            <div><b>70%</b><span>of demo users converted to paid</span></div>
+            <div><b>9</b><span>dealerships signed after one manager said no</span></div>
+            <div><b>100+</b><span>vehicles from a client-to-client partnership</span></div>
+          </div>
+          <h3 class="reveal">The problem</h3>
+          <p class="reveal">After the promotion I took over the sales pipeline, and it was slow. Visiting dealerships made the reason clear. Clients weren't refusing the product. The automotive sector was still recovering from COVID, managers were cautious with budgets, and nobody had seen the system working on their own data.</p>
+          <h3 class="reveal">What I did</h3>
+          <p class="reveal">I proposed a 90-day demo mode: full access, free, using the client's own data. When the 90 days ran out, access ended unless they converted. The idea came from outside automotive software. Steam and free-to-play games like Dota, plus SaaS free tiers, all remove the friction at first contact and let the product prove itself. The hard cutoff is what brings the pressure back.</p>
+          <p class="reveal">For price-sensitive clients I negotiated value-for-access deals: discounts in exchange for data access or introductions to key contacts.</p>
+          <blockquote class="reveal">The product closes the deal. The demo just has to get them there.</blockquote>
+          <h3 class="reveal">Results</h3>
+          <ul class="reveal">
+            <li><strong>~70% demo-to-paid conversion</strong> across the trial cohort.</li>
+            <li><strong>One no became nine yeses.</strong> A dealership manager declined at the end of his trial. I used the relationship to reach the group owner, who signed all nine dealerships.</li>
+            <li><strong>A partnership deal.</strong> One client needed fleet management, which MAPO didn't offer. I connected them with another MAPO client who did. Result: 100+ vehicles purchased, stronger relationships on both sides and referrals back to MAPO.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <p class="detail-text">I joined MAPO as one of the first hires at an automotive software startup. The title was Account Manager. The job description was a loose framework. What it actually meant was sales, client management, internal operations, and whatever else needed doing on a given day.</p>
+    <section class="block">
+      <div class="wrap block-grid">
+        <p class="mono">Alongside</p>
+        <div class="prose reveal">
+          <h2>Everything else that needed doing.</h2>
+          <ul>
+            <li><strong>Microsoft 365 migration:</strong> led the company-wide move, including Teams, SharePoint and standard internal workflows.</li>
+            <li><strong>CRM from scratch:</strong> structured the client base and pipeline into something the team actually used.</li>
+            <li><strong>Industry conventions:</strong> live demos to OEM representatives.</li>
+            <li><strong>Written output:</strong> proposals, policy documents and website copy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <p class="detail-text">MAPO built fleet management and Total Cost of Ownership software for automotive dealers and OEMs. The client base was dealership groups across South Africa. The OEM relationships spanned a significant range of manufacturers: Ford, Mercedes, the full Stellantis group, Jaguar Land Rover, Volkswagen, Renault, and others. The product worked. The company was small and moving fast.</p>
+    <section class="cta-band">
+      <div class="wrap">
+        <h2 class="split"><span class="line"><span>Got a broken</span></span><span class="line"><span>thing<span class="acid">?</span></span></span></h2>
+        <a class="btn btn-acid" href="mailto:scblyth1997@gmail.com" data-magnetic>scblyth1997@gmail.com <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
 
-      <p class="detail-text">This page covers what I actually worked on: two projects that measurably improved the business, and the operational work that ran alongside them.</p>
-    </div>
-
-    <!-- WIN 01 — PROCESS AUTOMATION -->
-    <div class="detail-section reveal" id="automation">
-      <p class="detail-eyebrow">Win 01 · Process Automation</p>
-      <h2 class="detail-heading">Four people. One month. <em>Then one file.</em></h2>
-      <p class="detail-org">Total Cost of Ownership reporting · OEM data processing</p>
-
-      <p class="detail-text">By the end of my first month at the company, the process that had required four staff members working for a full month had been replaced by a single person uploading a file.</p>
-
-      <div class="detail-pullquote">I automated myself out of my original function. My manager promoted me.</div>
-
-      <p class="detail-subhead">The problem</p>
-
-      <p class="detail-text">Building Total Cost of Ownership reports required approximately 12,000 manual data inputs per cycle. The company worked with a wide range of OEMs — Ford, Mercedes, the Stellantis group, Jaguar Land Rover, Volkswagen, Renault, and others — each running a different file format and reporting structure. The core of the manual work was cross-referencing: incoming files had to be compared against existing records to identify which parts hadn't been replaced yet, extracting only the new data forward. Multiplied across manufacturers and thousands of vehicles, that comparison was where most of the 12,000 inputs came from. Four people. About a month. Every cycle.</p>
-
-      <p class="detail-text">The process worked. It was also slow, error-prone, and entirely manual from end to end.</p>
-
-      <p class="detail-subhead">What changed</p>
-
-      <p class="detail-text">There were two problems to solve. The first was the cross-referencing. I built a process that automated the comparison step: incoming files were compared against existing records automatically, extracting only unreplaced parts and producing a clean output. That removed the bulk of the manual work.</p>
-
-      <p class="detail-text">The second was the format problem. Every OEM structured their files differently, which meant each one required manual interpretation before anything could be entered into the system. I built the software to read incoming files regardless of how they were laid out and auto-populate the system from whatever it received — no manual reformatting required.</p>
-
-      <p class="detail-text">Two manual steps remained: receive the files, upload the file. Everything in between was handled automatically. Four people working for a month became one person working for minutes.</p>
-
-      <p class="detail-text">In building this, I had automated myself out of my original function. That got me promoted.</p>
-
-      <p class="detail-subhead">Summary</p>
-      <ul class="detail-highlights">
-        <li>Automated the cross-reference step: incoming OEM files are compared automatically and only unreplaced parts are extracted</li>
-        <li>Built format-agnostic file reading compatible with every OEM's reporting structure — Ford, Mercedes, Stellantis, Jaguar Land Rover, Volkswagen, Renault, and others</li>
-        <li>Reduced approximately 12,000 manual data inputs to two steps: receive the files, upload the file</li>
-        <li>Process time reduced from roughly one month (four people) to minutes (one person)</li>
-        <li>Built and implemented within the first month at the company</li>
-        <li>Resulted in a promotion to Account Manager</li>
-      </ul>
-    </div>
-
-    <!-- WIN 02 — PRODUCT STRATEGY -->
-    <div class="detail-section reveal" id="strategy">
-      <p class="detail-eyebrow">Win 02 · Product Strategy</p>
-      <h2 class="detail-heading">The 90-day trial. <em>70% conversion.</em></h2>
-      <p class="detail-org">Sales pipeline · Demo strategy · Client acquisition</p>
-
-      <p class="detail-text">Approximately 70% of clients who entered the demo period converted to paid subscriptions.</p>
-
-      <p class="detail-text">After the promotion, I was managing the sales pipeline. It was moving slowly. The hesitation from prospective clients was not about the product. South Africa's automotive sector was still recalibrating post-COVID, and dealership managers were cautious about new software commitments, particularly where they hadn't seen the system work against their own data in their own context.</p>
-
-      <p class="detail-text">A standard pitch was not going to close that gap. What they needed was experience with the product before they committed to it.</p>
-
-      <p class="detail-subhead">The solution</p>
-
-      <p class="detail-text">I proposed a 90-day demo mode. Full product access, using the client's own data, for 90 days. After that, access expired unless they converted. The expiry was fixed.</p>
-
-      <p class="detail-text">The logic drew on how the same problem gets solved outside automotive software. Platforms like Steam built large user bases through free access that converted once users had meaningful experience with the product. SaaS free-tier models work on the same principle: remove the friction at first contact, let the product demonstrate its value, and give the relationship time to develop before asking for a financial commitment. The key addition was the hard cutoff. Open-ended free access removes the conversion pressure. A defined deadline restores it.</p>
-
-      <p class="detail-text">For clients where price was the stated barrier, I negotiated value-for-access arrangements: a case study, a referral, a co-marketing contribution. Something useful to the company that didn't require cash up front.</p>
-
-      <div class="detail-pullquote">The product closes the deal. The demo just has to get them there.</div>
-
-      <p class="detail-subhead">Results</p>
-
-      <p class="detail-text">The 70% conversion rate held across the demo cohort.</p>
-
-      <p class="detail-text">One dealership manager chose not to convert at the end of his 90 days. I went above him to the group owner. The owner signed all nine dealerships in the group.</p>
-
-      <p class="detail-text">I also brokered a direct partnership between two existing MAPO clients. The arrangement moved over 100 vehicles between their lots and generated referrals back to MAPO from both sides.</p>
-
-      <p class="detail-subhead">Summary</p>
-      <ul class="detail-highlights">
-        <li>Approximately 70% demo-to-paid conversion rate across the cohort</li>
-        <li>90-day hard-expiry trial model, designed and implemented from scratch</li>
-        <li>Negotiated value-for-access deals for price-sensitive clients</li>
-        <li>Converted a full nine-dealership group after a single manager declined</li>
-        <li>Brokered a client-to-client partnership that moved 100+ vehicles and produced referrals back to MAPO</li>
-      </ul>
-    </div>
-
-    <!-- SUPPORTING WORK -->
-    <div class="detail-section reveal" id="operations">
-      <p class="detail-eyebrow">Supporting work</p>
-      <h2 class="detail-heading">Everything else that <em>needed doing</em></h2>
-      <p class="detail-org">Operations · Content · External representation</p>
-
-      <p class="detail-text">Alongside the two main projects, I handled a range of operational and written work that came with being in a small team where responsibilities overlapped freely.</p>
-
-      <ul class="detail-highlights">
-        <li><strong>Microsoft 365 migration</strong> — led the company's full migration to M365, covering Teams, SharePoint, and standardised internal workflows</li>
-        <li><strong>CRM build</strong> — designed and built a CRM system from scratch, structuring the client base and sales pipeline into a format the team could actually use</li>
-        <li><strong>Industry conventions</strong> — represented MAPO at automotive industry events, delivering live software demonstrations to OEM representatives from Ford, Mercedes, Stellantis, Jaguar Land Rover, Volkswagen, Renault, and other manufacturers</li>
-        <li><strong>Written output</strong> — authored proposals, policy documents, and website copy; the written infrastructure a startup needs but rarely has dedicated bandwidth for</li>
-      </ul>
-    </div>
-
-  </div><!-- end .detail-sections -->
-
-  <!-- FOOTER -->
-  <footer>
-    <span class="footer-name">Stanley Blyth</span>
-    <ul class="footer-nav">
-      <li><a href="index.html">Home</a></li>
+  <footer class="footer mono">
+    <span>© <span data-year>2026</span> Stanley Blyth</span>
+    <ul>
+      <li><a href="./">Home</a></li>
       <li><a href="career.html">Career</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="german/">Deutsch</a></li>
     </ul>
-    <span class="footer-copy">© 2026 Stanley Blyth</span>
+    <a href="#main">Back to top ↑</a>
   </footer>
 
-  <script src="script.js"></script>
-  <script>
-    // Highlight active detail-nav link on scroll
-    (function () {
-      const sections = document.querySelectorAll('.detail-section[id]');
-      const navLinks = document.querySelectorAll('.detail-nav a');
-
-      function onScroll() {
-        let current = '';
-        sections.forEach(section => {
-          const top = section.getBoundingClientRect().top;
-          if (top <= 140) current = section.id;
-        });
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + current) {
-            link.classList.add('active');
-          }
-        });
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
-  </script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+/* stanleyblyth.com · shared behaviour (smooth scroll, cursor, reveals, magnetic buttons) */
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  window.SB = { reduce: reduce, fine: fine };
+
+  /* ---- smooth scroll (Lenis), driven by GSAP's ticker when present ---- */
+  if (!reduce && window.Lenis) {
+    var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.SB.lenis = lenis;
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); lenis.scrollTo(id, { offset: -40 }); }
+      });
+    });
+  }
+
+  /* ---- reveals ---- */
+  var targets = document.querySelectorAll('.reveal, .split');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- custom cursor ---- */
+  if (fine && !reduce) {
+    document.documentElement.classList.add('has-cursor');
+    var dot = document.createElement('div'); dot.className = 'cursor';
+    var ring = document.createElement('div'); ring.className = 'cursor-ring';
+    document.body.appendChild(dot); document.body.appendChild(ring);
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px) translate(-50%,-50%)';
+    }, { passive: true });
+    (function loop() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('pointerover', function (e) {
+      if (e.target.closest('a, button, [data-hover]')) ring.classList.add('is-hover');
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (e.target.closest('a, button, [data-hover]')) ring.classList.remove('is-hover');
+    });
+  }
+
+  /* ---- magnetic elements ---- */
+  if (fine && !reduce) {
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      var strength = parseFloat(el.getAttribute('data-magnetic')) || 0.35;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * strength;
+        var y = (e.clientY - r.top - r.height / 2) * strength;
+        el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.transition = 'transform 0.6s cubic-bezier(0.22,1,0.36,1)';
+        el.style.transform = '';
+        setTimeout(function () { el.style.transition = ''; }, 600);
+      });
+    });
+  }
+
+  /* ---- year ---- */
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
