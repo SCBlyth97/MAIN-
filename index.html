@@ -1,282 +1,315 @@
 <!DOCTYPE html>
-<!-- deploy trigger 2 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stanley Blyth</title>
+  <title>Stanley Blyth · I make things work</title>
+  <meta name="description" content="Stanley Blyth. Problem solver with a builder's instinct. Automated a four-person month into one upload, turned a free trial into 70% conversion, and builds things for fun in a homelab in Hong Kong." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Stanley Blyth · I make things work" />
+  <meta property="og:description" content="My path looks like a squiggle. It isn't random." />
+  <meta property="og:image" content="https://stanleyblyth.com/assets/img/og.jpg" />
+  <meta property="og:url" content="https://stanleyblyth.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Mono:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-
-  <style>
-    /* ── ABOUT LAYOUT ── */
-    .about-body {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4rem 3rem 6rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease forwards 0.3s;
-    }
-
-    .about-intro {
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 4rem;
-      margin-bottom: 5rem;
-      padding-bottom: 5rem;
-      border-bottom: 1px solid rgba(176,125,78,0.15);
-    }
-
-    .about-intro-left {}
-
-    .about-lead {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.4rem, 2.8vw, 2rem);
-      font-weight: 300;
-      line-height: 1.45;
-      color: var(--ink);
-      margin-bottom: 2rem;
-    }
-
-    .about-lead em {
-      font-style: italic;
-      color: var(--clay);
-    }
-
-    .about-text {
-      font-size: 0.95rem;
-      line-height: 1.85;
-      color: var(--ink);
-      opacity: 0.75;
-      margin-bottom: 1.4rem;
-    }
-
-    /* Photo area */
-    .about-photo {
-      position: sticky;
-      top: 100px;
-      height: 420px;
-      overflow: hidden;
-    }
-
-    .about-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    /* Credentials section */
-    .credentials {
-      margin-bottom: 5rem;
-      padding-bottom: 5rem;
-      border-bottom: 1px solid rgba(176,125,78,0.15);
-    }
-
-    .credentials-heading {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--clay);
-      margin-bottom: 2.5rem;
-    }
-
-    .cred-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .cred-item {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 3rem;
-      padding: 1.6rem 0;
-      border-bottom: 1px solid rgba(176,125,78,0.1);
-      align-items: baseline;
-    }
-
-    .cred-item:first-child { border-top: 1px solid rgba(176,125,78,0.1); }
-
-    .cred-year {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      color: var(--clay);
-      opacity: 0.7;
-    }
-
-    .cred-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .cred-sub {
-      font-size: 0.82rem;
-      color: var(--ink);
-      opacity: 0.5;
-      margin-top: 0.25rem;
-    }
-
-    /* Contact block */
-    .contact-block {
-      padding-top: 4rem;
-      border-top: 1px solid rgba(176,125,78,0.15);
-    }
-
-    .contact-email {
-      display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      color: var(--clay);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(176,125,78,0.35);
-      padding-bottom: 0.15rem;
-      margin: 1rem 0 1.4rem;
-      transition: border-color 0.2s, opacity 0.2s;
-    }
-
-    .contact-email:hover {
-      opacity: 0.75;
-      border-color: var(--clay);
-    }
-
-    .contact-note {
-      font-size: 0.88rem;
-      line-height: 1.8;
-      color: var(--ink);
-      opacity: 0.5;
-      max-width: 58ch;
-    }
-
-    /* Testimonial */
-    .testimonial {
-      margin: 1.8rem 0 1rem;
-      padding: 1.6rem 2rem;
-      border-left: 3px solid var(--clay);
-      background: rgba(176,125,78,0.05);
-    }
-
-    .testimonial p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      font-weight: 300;
-      font-style: italic;
-      line-height: 1.8;
-      color: var(--ink);
-      opacity: 0.85;
-      margin-bottom: 1rem;
-    }
-
-    .testimonial p:last-child { margin-bottom: 0; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .about-body { padding: 3rem 1.5rem 4rem; }
-      .about-intro {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      .about-intro-left { order: 2; }
-      .about-photo {
-        order: 1;
-        position: static;
-        height: auto;
-        overflow: visible;
-      }
-      .about-photo img {
-        height: auto;
-        object-fit: unset;
-      }
-      .cred-item { grid-template-columns: 1fr; gap: 0.3rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- NAV -->
-  <nav>
-    <a href="index.html" class="nav-logo">Stanley Blyth</a>
+  <nav class="nav" aria-label="Main">
+    <a href="./" class="nav-logo" aria-label="Stanley Blyth, home">SB<span>.</span></a>
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="career.html">Career</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="#squiggle">Story</a></li>
+      <li><a href="#lab">Lab</a></li>
+      <li class="hide-sm"><a href="career.html">Career</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">&#9681; Dark</button>
-    <button class="nav-burger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
   </nav>
 
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-    <p class="page-eyebrow">Stanley Blyth · About</p>
-    <h1 class="page-title">Who I am &amp; <em>where I'm going</em></h1>
-    <p class="page-sub">Assistant lecturer, project coordinator, and deep thinker. Based in Hong Kong. Working toward something real.</p>
-  </div>
+  <main id="main">
 
-  <!-- ABOUT BODY -->
-  <div class="about-body">
+    <!-- =========================== HERO =========================== -->
+    <header class="hero" id="top">
+      <canvas class="hero-canvas" id="portrait" aria-hidden="true"></canvas>
+      <img class="hero-fallback" src="assets/img/portrait.webp" alt="" aria-hidden="true" />
 
-    <div class="about-intro">
-      <div class="about-intro-left">
-        <p class="about-lead">I'm Stanley Blyth — an assistant lecturer, project coordinator, and <em>PGCE-qualified teacher</em> currently based in Hong Kong.</p>
-
-        <p class="about-text">My background is originally in environmental management, but I've spent the last several years moving between education, project coordination, and an ongoing curiosity about how systems — biological, social, technical — actually work. I have a habit of going three layers deeper than necessary into anything and everything that interests me. This site is where that ends up.</p>
-
-        <p class="about-text">Teaching gave me a structured way of thinking about how people learn and how to explain complex things clearly. I still use that every day, even when I'm not in a classroom. The ability to break something down until it makes sense, then rebuild it, shapes most of how I approach problems.</p>
-
-        <p class="about-text">Hong Kong is where I live and work. It's fast, dense, and genuinely interesting. I workout, I read, I think about the future, and I spend more time than most people would consider reasonable going deep on things that catch my attention.</p>
-
-        <p class="about-text">I grew up in South Africa, and that shapes everything about how I move through the world. If you understand what South Africa is like, you'll know it's the kind of place that can get under your skin. It teaches you community in a way that is not abstract: you look out for your neighbours because they look out for you and you really do need each other — it's "Ubuntu". You learn to get along with people who are nothing like you, and you find that is not a compromise, it is actually the good part. There is a warmth and a directness to that culture that I carry with me everywhere I go.</p>
-
-        <p class="about-text">It also teaches you to be practical in a very specific way. Resources are limited, supply chains are unreliable, and waiting for someone else to solve your problem is rarely an option. You learn to work with what you have, improvise when you have to, and get on with it regardless. That instinct — to assess, adapt, and move forward — is probably the most useful thing I brought into my professional life.</p>
-
-        <p class="about-text">Working in Hong Kong has been an interesting counterbalance. Where South Africa taught me to think on my feet, Hong Kong taught me to work within systems. Institutions here run on policy, procedure, and documentation, and I have learned to operate effectively inside that structure. Knowing when to follow the rulebook precisely and when to think independently is what actually makes you effective. South Africa gave me one half. Hong Kong gave me the other.</p>
-
-        <p class="about-text">The long-term goal is a farm — land and animals and a vegetable patch, a kind of deliberate, intentional life built around tangible work and real cycles. That's not imminent. But it's the direction, and having a clear direction matters.</p>
-
-        <p class="about-text">If my word isn't enough, here is what a previous employer had to say:</p>
-
-        <blockquote class="testimonial">
-          <p>"Stanley is an exceptional teacher who demonstrates a profound understanding of his subject matter. His professional approach to education ensures that students are engaged and motivated to learn. He has a unique ability to communicate complex concepts clearly, making learning accessible to all."</p>
-          <p>"Stanley is also an effective team member. He collaborates well with colleagues, contributing valuable insights and support. His positive attitude and willingness to assist others create a harmonious work environment, fostering a sense of camaraderie among staff. In summary, I wholeheartedly recommend Stanley Blyth for any position or opportunity that he seeks."</p>
-        </blockquote>
+      <div class="hero-inner wrap">
+        <p class="mono hero-kicker reveal">Stanley Blyth <span class="sep">/</span> Hong Kong <span class="sep">/</span> <span class="acid">Available for interesting problems</span></p>
+        <h1 class="hero-title split" aria-label="I make things work.">
+          <span class="line"><span>I make</span></span>
+          <span class="line"><span>things</span></span>
+          <span class="line"><span>work<i class="acid">.</i></span></span>
+        </h1>
+        <p class="hero-sub reveal">Problem solver with a builder's instinct. My path looks like a squiggle. <span class="ink">It isn't random.</span></p>
       </div>
 
-      <div class="about-photo">
-        <img src="Academia Style Teacher Profile - Refined.png" alt="Stanley Blyth" />
+      <a href="#squiggle" class="hero-scroll mono" data-hover>
+        <span>Follow the line</span>
+        <svg width="14" height="40" viewBox="0 0 14 40" aria-hidden="true"><path d="M7 0 C 0 8, 14 14, 7 22 S 7 32, 7 38" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 33 L7 39 L12 33" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </a>
+    </header>
+
+    <!-- =========================== INTRO =========================== -->
+    <section class="intro wrap" aria-labelledby="intro-h">
+      <p class="mono reveal">00 <span class="sep">/</span> The squiggle</p>
+      <h2 id="intro-h" class="intro-text reveal">
+        Bartender. Data clerk. Account manager. Teacher. Homelab tinkerer.
+        <span class="dim">On paper it looks all over the place. Look closer and it's the same move every time:</span>
+        <span class="acid">find the lever, pull it.</span>
+      </h2>
+    </section>
+
+    <!-- =========================== STORY =========================== -->
+    <section class="story" id="squiggle" aria-label="The story so far">
+      <svg class="squiggle" aria-hidden="true">
+        <path class="squiggle-ghost" />
+        <path class="squiggle-path" />
+        <circle class="squiggle-head" r="7" />
+      </svg>
+
+      <!-- 01 -->
+      <article class="stop" data-side="left">
+        <span class="stop-dot" aria-hidden="true"></span>
+        <div class="stop-body">
+          <p class="mono">01 <span class="sep">/</span> 2020 to 2023 <span class="sep">/</span> South Africa</p>
+          <h3 class="stop-title">Behind the bar</h3>
+          <p>Twelve-hour shifts, five things on fire, three of them someone else's job. I started pouring drinks and ended up running the floor: rotas, opening, closing, and the calls nobody upstairs had written a policy for.</p>
+          <p class="lever"><span class="mono acid">The lever</span> Communication is mostly timing.</p>
+        </div>
+        <div class="stop-visual">
+          <div class="scramble" data-scramble="FLOOR MANAGER" aria-label="Bartender to floor manager">BARTENDER</div>
+          <p class="mono">promoted on the job</p>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="stop" data-side="right">
+        <span class="stop-dot" aria-hidden="true"></span>
+        <div class="stop-body">
+          <p class="mono">02 <span class="sep">/</span> 2023 <span class="sep">/</span> MAPO Software, Pretoria</p>
+          <h3 class="stop-title">Hired as a data clerk</h3>
+          <p>Every cycle, four people spent a month cross-referencing OEM price files from Ford, Mercedes and others to build Total Cost of Ownership reports. I used AI to prototype the matching logic, then linked the software to read the files directly.</p>
+          <p>One person uploading a file replaced four people working for a month. I automated myself out of my own job.</p>
+          <p class="lever"><span class="mono acid">The result</span> Promoted to account manager inside a month.</p>
+        </div>
+        <div class="stop-visual">
+          <div class="crunch" data-from="12000" data-to="69" aria-label="12,000 manual inputs reduced to 69">12,000</div>
+          <p class="mono">manual inputs per cycle</p>
+          <div class="crunch-strike mono"><s>4 people × 1 month</s> <span class="acid">→ 1 upload</span></div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="stop" data-side="left">
+        <span class="stop-dot" aria-hidden="true"></span>
+        <div class="stop-body">
+          <p class="mono">03 <span class="sep">/</span> 2023 <span class="sep">/</span> MAPO Software</p>
+          <h3 class="stop-title">Nobody wanted to pay. So I let them try.</h3>
+          <p>Dealerships weren't saying no to the product. They were nervous about post-COVID budgets and hadn't seen it work on their own data. I borrowed from Steam and SaaS free tiers: a 90-day demo, full access, hard expiry.</p>
+          <p>One manager said no at the end. I went to the group owner. He signed all nine dealerships.</p>
+          <p class="lever"><span class="mono acid">The lever</span> Let the product close the deal.</p>
+        </div>
+        <div class="stop-visual">
+          <div class="crunch" data-from="0" data-to="70" data-suffix="%" aria-label="70 percent">70%</div>
+          <p class="mono">of demo users converted to paid</p>
+          <div class="dealers" aria-label="Nine dealerships signed">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="stop" data-side="right">
+        <span class="stop-dot" aria-hidden="true"></span>
+        <div class="stop-body">
+          <p class="mono">04 <span class="sep">/</span> 2025 to now <span class="sep">/</span> IVE, Hong Kong</p>
+          <h3 class="stop-title">1,300 pages nobody would read</h3>
+          <p>A module on pitching and public speaking came with 1,300 pages of documentation. Students were never going to read it. So I redesigned it as a 30-page comic they actually do.</p>
+          <p>Same instinct runs my workshops: 35+ a month, around 700 learners at peak, built on cooking, darts and balloon animals. People forget they're learning.</p>
+          <p class="lever"><span class="mono acid">The lever</span> Design the thing people will use.</p>
+        </div>
+        <div class="stop-visual">
+          <div class="crunch" data-from="1300" data-to="30" aria-label="1,300 pages down to 30">1,300</div>
+          <p class="mono">pages, as a comic</p>
+          <div class="pages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="stop" data-side="left">
+        <span class="stop-dot" aria-hidden="true"></span>
+        <div class="stop-body">
+          <p class="mono">05 <span class="sep">/</span> After hours <span class="sep">/</span> Voluntary</p>
+          <h3 class="stop-title">The one I'm proudest of</h3>
+          <p>Some students arrived unable to read English at all. I ran a year of voluntary phonics sessions outside my job. Several of them now decode words they've never seen before, on their own.</p>
+          <p class="lever"><span class="mono acid">The lever</span> Patience compounds.</p>
+        </div>
+        <div class="stop-visual">
+          <div class="phonics" aria-label="r, e, a, d: read"><span>r</span><span>e</span><span>a</span><span>d</span></div>
+          <p class="mono">sound it out, then read it</p>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="stop stop-last" data-side="right">
+        <span class="stop-dot" aria-hidden="true"></span>
+        <div class="stop-body">
+          <p class="mono">06 <span class="sep">/</span> Now <span class="sep">/</span> Home</p>
+          <h3 class="stop-title">Then I built a lab</h3>
+          <p>Nobody asked me to. When something catches my attention I go three layers deeper than necessary, and lately that means servers, automations and apps.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================== LAB =========================== -->
+    <section class="lab" id="lab" aria-labelledby="lab-h">
+      <div class="wrap">
+        <div class="lab-head">
+          <p class="mono reveal">07 <span class="sep">/</span> The lab</p>
+          <h2 id="lab-h" class="section-title split">
+            <span class="line"><span>Things I build</span></span>
+            <span class="line"><span class="dim">when nobody's asking.</span></span>
+          </h2>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Homelab -->
+          <article class="card card-term reveal" data-tilt>
+            <div class="card-bar"><i></i><i></i><i></i><span class="mono">pi5 ~ homelab</span></div>
+            <div class="term" aria-label="Services running on the homelab: Docker, Ollama, n8n, Plex, Cloudflare Tunnel, Twingate">
+              <p><span class="acid">stanley@pi5</span>:~$ docker ps --format "{{.Names}}"</p>
+              <ul class="term-list">
+                <li><b class="ok"></b>ollama <span>local LLMs</span></li>
+                <li><b class="ok"></b>n8n <span>automations</span></li>
+                <li><b class="ok"></b>plex <span>media</span></li>
+                <li><b class="ok"></b>cloudflared <span>tunnel</span></li>
+                <li><b class="ok"></b>twingate <span>remote access</span></li>
+              </ul>
+              <p><span class="acid">stanley@pi5</span>:~$ <span class="caret"></span></p>
+            </div>
+            <div class="card-foot">
+              <h3>Raspberry Pi 5 homelab</h3>
+              <p>A tiny server on my desk running Docker, local AI models, automations and media, reachable from anywhere.</p>
+            </div>
+          </article>
+
+          <!-- Pipeline -->
+          <article class="card card-pipe reveal" data-tilt>
+            <div class="pipe" aria-label="Pipeline: Whisper, then Ollama, then Notion, then Gmail">
+              <div class="pipe-node"><span class="mono">01</span>Whisper</div>
+              <div class="pipe-link"><i></i></div>
+              <div class="pipe-node"><span class="mono">02</span>Ollama</div>
+              <div class="pipe-link"><i></i></div>
+              <div class="pipe-node"><span class="mono">03</span>Notion</div>
+              <div class="pipe-link"><i></i></div>
+              <div class="pipe-node"><span class="mono">04</span>Gmail</div>
+            </div>
+            <div class="card-foot">
+              <h3>Voice to inbox</h3>
+              <p>An n8n pipeline: audio gets transcribed by Whisper, worked over by a local model in Ollama, filed in Notion and sent on through Gmail.</p>
+            </div>
+          </article>
+
+          <!-- Deutsch -->
+          <a class="card card-deutsch reveal" href="german/" data-tilt>
+            <div class="flash" aria-hidden="true">
+              <div class="flash-card"><span class="flash-front">der Hebel</span><span class="flash-back">the lever</span></div>
+            </div>
+            <div class="card-foot">
+              <h3>Deutsch <span class="arrow">↗</span></h3>
+              <p>I'm learning German, so I built the tool. Spaced repetition, streaks, weak-word review and cloud sync.</p>
+            </div>
+          </a>
+
+          <!-- This site -->
+          <a class="card card-site reveal" href="https://github.com/SCBlyth97/MAIN-" target="_blank" rel="noopener" data-tilt>
+            <div class="site-mark" aria-hidden="true">
+              <svg viewBox="0 0 200 80"><path d="M10 60 C 40 0, 60 0, 70 40 S 100 80, 110 40 S 150 -10, 160 40 S 185 60, 190 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <div class="card-foot">
+              <h3>This site <span class="arrow">↗</span></h3>
+              <p>Designed and built with Claude Code. Plain HTML, CSS and JavaScript on GitHub Pages. Source is on GitHub.</p>
+            </div>
+          </a>
+        </div>
       </div>
-    </div>
 
-    <!-- CONTACT -->
-    <div class="contact-block">
-      <p class="credentials-heading">Get in touch</p>
-      <p class="about-text">The best way to reach me is by email. I check it regularly and will always respond.</p>
-      <a href="mailto:scblyth1997@gmail.com" class="contact-email">scblyth1997@gmail.com</a>
-    </div>
+      <div class="marquee" aria-label="Tools I use">
+        <div class="marquee-row">
+          <span>Claude Code</span><span>n8n</span><span>Docker</span><span>Ollama</span><span>Raspberry Pi</span><span>Supabase</span><span>GitHub</span><span>Cloudflare</span><span>Notion</span>
+          <span>Claude Code</span><span>n8n</span><span>Docker</span><span>Ollama</span><span>Raspberry Pi</span><span>Supabase</span><span>GitHub</span><span>Cloudflare</span><span>Notion</span>
+        </div>
+        <div class="marquee-row marquee-rev">
+          <span>CRM from scratch</span><span>M365 migration</span><span>Workshop design</span><span>Infographics</span><span>Canva</span><span>Anthropic AI Fluency</span><span>Product demos</span>
+          <span>CRM from scratch</span><span>M365 migration</span><span>Workshop design</span><span>Infographics</span><span>Canva</span><span>Anthropic AI Fluency</span><span>Product demos</span>
+        </div>
+      </div>
+    </section>
 
-  </div>
+    <!-- =========================== SHORT VERSION =========================== -->
+    <section class="short wrap" aria-labelledby="short-h">
+      <div class="short-grid">
+        <div>
+          <p class="mono reveal">08 <span class="sep">/</span> The short version</p>
+          <h2 id="short-h" class="section-title split">
+            <span class="line"><span>Low stimulation</span></span>
+            <span class="line"><span>bores me. <span class="acid">Broken</span></span></span>
+            <span class="line"><span><span class="acid">things</span> don't.</span></span>
+          </h2>
+        </div>
+        <div class="short-copy reveal">
+          <p>I grew up in South Africa, where waiting for someone else to fix your problem is rarely an option. Now I live in Hong Kong. Both of my degrees came through distance learning at UNISA: no lectures, just the material and a deadline.</p>
+          <p>I do my best work where the stakes are real, the feedback is fast and there's a broken thing in the room. Give me that and I'll find the lever.</p>
+          <dl class="facts">
+            <div><dt class="mono">Based</dt><dd>Hong Kong</dd></div>
+            <div><dt class="mono">From</dt><dd>South Africa</dd></div>
+            <div><dt class="mono">Studied</dt><dd>BA Environmental Management, PGCE Cum Laude</dd></div>
+            <div><dt class="mono">Currently</dt><dd>Learning German, lifting, tinkering</dd></div>
+          </dl>
+          <a class="btn" href="career.html" data-magnetic>The long version <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <span class="footer-name">Stanley Blyth</span>
-    <ul class="footer-nav">
-      <li><a href="index.html">Home</a></li>
+    <!-- =========================== CONTACT =========================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <svg class="straighten" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="straighten-path" d="M0 60 L1000 60" />
+      </svg>
+      <div class="wrap contact-inner">
+        <p class="mono reveal">09 <span class="sep">/</span> Where the line goes next</p>
+        <h2 id="contact-h" class="contact-title split">
+          <span class="line"><span>Got a broken</span></span>
+          <span class="line"><span>thing<span class="acid">?</span></span></span>
+        </h2>
+        <div class="contact-actions reveal">
+          <a class="btn btn-acid btn-big" href="mailto:scblyth1997@gmail.com" data-magnetic="0.4">scblyth1997@gmail.com <span class="arrow">→</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/stanley-blyth-744985b9/" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/SCBlyth97" target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span data-year>2026</span> Stanley Blyth</span>
+    <ul>
       <li><a href="career.html">Career</a></li>
-      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="case-studies.html">MAPO case study</a></li>
+      <li><a href="german/">Deutsch</a></li>
     </ul>
-    <span class="footer-copy">© 2026 Stanley Blyth</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
