@@ -396,3 +396,86 @@
 }
 .show-fb.checked .script-stamp { opacity: 1; transform: rotate(-6deg) scale(1); }
 .show-fb.checked .script { border-color: rgba(200, 255, 61, 0.5); }
+
+/* ---------------- SUNSET SCROLL: Pretoria dusk to Hong Kong night ---------------- */
+.sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.sky-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; --p: 0; }
+.sky-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% 100%, var(--h1, rgba(255, 138, 60, 0.30)), transparent 62%),
+    linear-gradient(to top, var(--h2, rgba(255, 92, 70, 0.10)), transparent 55%);
+}
+.sky-sun {
+  position: absolute; left: 68%; top: calc(34% + var(--p) * 120%); width: 15vmin; height: 15vmin; margin-left: -7.5vmin; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffe1a1, #ffae4d 45%, #ff6a3d 75%);
+  box-shadow: 0 0 80px 30px rgba(255, 140, 60, 0.28), 0 0 220px 80px rgba(255, 100, 60, 0.12);
+  opacity: calc(0.7 - var(--p) * 1.5);
+}
+.sky-moon {
+  position: absolute; right: 12%; top: 12%; width: 9vmin; height: 9vmin; border-radius: 50%;
+  box-shadow: inset -2.2vmin 1vmin 0 0 #f2efe8; filter: drop-shadow(0 0 18px rgba(242, 239, 232, 0.35));
+  opacity: calc((var(--p) - 0.55) * 2.2); transform: rotate(-20deg);
+}
+.sky-stars { position: absolute; inset: 0 0 25% 0; opacity: calc((var(--p) - 0.4) * 2); }
+.sky-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #f2efe8; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.25; } }
+.sky-hills, .sky-city { position: absolute; left: 0; bottom: 0; width: 100%; height: 22vh; }
+.sky-hills path { fill: #0f0d0c; }
+.sky-hills { opacity: calc(1 - (var(--p) - 0.35) * 3); }
+.sky-city { opacity: calc((var(--p) - 0.4) * 3); }
+.sky-city rect.b { fill: #0d0e12; }
+.sky-city rect.w { fill: #ffd27a; opacity: 0.32; }
+.sky-city rect.w.a { fill: var(--acid); opacity: 0.45; }
+.sky-city rect.w.t { animation: twinkle 4s steps(2) infinite; }
+.sky-clock { position: absolute; left: var(--pad); bottom: 1.4rem; color: var(--ink-3); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.sky-clock .sky-time { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.stop .stop-body, .stop .stop-visual { text-shadow: 0 1px 18px rgba(11, 11, 12, 0.9); }
+@media (max-width: 860px) { .sky-sun { left: 72%; } .sky-hills, .sky-city { height: 18vh; } }
+
+/* early AI adopter */
+.early { color: var(--ink-2); border-left: 2px solid var(--acid); padding-left: 0.9rem; }
+.early .mono { margin-right: 0.4rem; }
+.early-tag { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-2); text-transform: none; letter-spacing: 0.03em; }
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 0 rgba(200, 255, 61, 0.6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(200, 255, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(200, 255, 61, 0); } }
+
+/* ---------------- FLASHLIGHT: contact is dark, your cursor is the torch ---------------- */
+.contact { background: #060607; }
+.contact-inner { position: relative; z-index: 2; }
+.torch { position: absolute; inset: 0; z-index: 1; pointer-events: none; --tx: 50%; --ty: 50%; }
+.torch-words { position: absolute; inset: 0; }
+.torch-words span {
+  position: absolute; white-space: nowrap; font-family: var(--f-mono); font-size: clamp(0.8rem, 1.2vw, 1.1rem); letter-spacing: 0.04em;
+  transform: rotate(var(--r, 0deg));
+}
+.torch-dim span { color: rgba(242, 239, 232, 0.08); }
+.torch-lit span { color: var(--ink); text-shadow: 0 0 14px rgba(255, 244, 214, 0.35); }
+.torch-lit span s { text-decoration-color: #ff5a4e; text-decoration-thickness: 2px; }
+.torch-lit span em { font-style: normal; color: var(--acid); }
+.torch-lit {
+  -webkit-mask-image: radial-gradient(circle 210px at var(--tx) var(--ty), #000 35%, transparent 75%);
+          mask-image: radial-gradient(circle 210px at var(--tx) var(--ty), #000 35%, transparent 75%);
+}
+.torch-beam { position: absolute; inset: 0; background: radial-gradient(circle 300px at var(--tx) var(--ty), rgba(255, 244, 214, 0.10), rgba(200, 255, 61, 0.03) 45%, transparent 70%); }
+.torch-hint { color: var(--ink-3); text-transform: none; letter-spacing: 0.02em; }
+@media (hover: none) { .torch-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .torch-lit, .torch-beam { display: none; }
+  .torch-dim span { color: rgba(242, 239, 232, 0.14); }
+}
+
+/* icon morph: the arrow turns 45° toward "out" (300ms) */
+.btn-big .arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+.btn-big:hover .arrow, .btn-big:focus-visible .arrow { transform: rotate(-45deg); }
+
+/* expanding copy button: label only when needed (hover + focus-visible) */
+.btn-copy { gap: 0; padding: 1rem 1.1rem; background: transparent; color: var(--ink); cursor: pointer; font: inherit; font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; position: relative; }
+.btn-copy .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease), opacity 0.2s; }
+.btn-copy .ic-check { position: absolute; left: 1.1rem; opacity: 0; transform: rotate(-45deg) scale(0.6); color: var(--acid); }
+.btn-copy-label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns 0.3s var(--ease), margin 0.3s var(--ease); }
+.btn-copy-label > span { overflow: hidden; white-space: nowrap; }
+.btn-copy:hover .btn-copy-label, .btn-copy:focus-visible .btn-copy-label, .btn-copy.copied .btn-copy-label { grid-template-columns: 1fr; margin-left: 0.6rem; }
+.btn-copy.copied { border-color: var(--acid); color: var(--acid); }
+.btn-copy.copied .ic-copy { opacity: 0; transform: rotate(45deg) scale(0.6); }
+.btn-copy.copied .ic-check { opacity: 1; transform: none; }

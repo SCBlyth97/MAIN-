@@ -557,4 +557,98 @@
     if (!ctx.roundRect) ctx.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
     requestAnimationFrame(frame);
   })();
+
+  /* =========================================================
+     7. SUNSET SCROLL: the story goes from Pretoria dusk to Hong Kong night
+     ========================================================= */
+  (function sunset() {
+    var story = document.querySelector('.story'), pin = story && story.querySelector('.sky-pin');
+    if (!pin) return;
+    var stars = pin.querySelector('.sky-stars'), city = pin.querySelector('.sky-city');
+    var place = pin.querySelector('.sky-place'), clock = pin.querySelector('.sky-time');
+    var html = '';
+    for (var i = 0; i < 70; i++) html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 3).toFixed(2) + 's;opacity:' + (0.3 + Math.random() * 0.7).toFixed(2) + '"></i>';
+    stars.innerHTML = html;
+    // Hong Kong skyline, generated once
+    var x = 0, svg = '', ns = 'http://www.w3.org/2000/svg';
+    while (x < 1440) {
+      var w = 34 + Math.random() * 60, tall = Math.random() < 0.18, bh = tall ? 130 + Math.random() * 80 : 50 + Math.random() * 90;
+      svg += '<rect class="b" x="' + x.toFixed(0) + '" y="' + (220 - bh).toFixed(0) + '" width="' + (w - 3).toFixed(0) + '" height="' + bh.toFixed(0) + '"/>';
+      for (var wy = 220 - bh + 8; wy < 214; wy += 11) for (var wx = x + 6; wx < x + w - 9; wx += 9) {
+        var r = Math.random();
+        if (r < 0.22) svg += '<rect class="w' + (r < 0.015 ? ' a' : '') + (r > 0.19 ? ' t' : '') + '" x="' + wx.toFixed(0) + '" y="' + wy.toFixed(0) + '" width="3" height="4"/>';
+      }
+      x += w;
+    }
+    city.innerHTML = svg;
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function mix(c1, c2, t) { return 'rgba(' + [0, 1, 2, 3].map(function (k) { var v = lerp(c1[k], c2[k], t); return k < 3 ? Math.round(v) : v.toFixed(3); }).join(',') + ')'; }
+    var H1 = [[255, 138, 60, 0.30], [255, 70, 90, 0.20], [70, 80, 170, 0.16], [40, 60, 120, 0.12]];
+    var H2 = [[255, 92, 70, 0.10], [180, 60, 110, 0.08], [40, 50, 110, 0.07], [20, 30, 60, 0.05]];
+    function band(arr, p) { var f = Math.min(arr.length - 1.001, p * (arr.length - 1)), i = Math.floor(f); return mix(arr[i], arr[i + 1], f - i); }
+    var last = -1;
+    function update() {
+      var r = story.getBoundingClientRect();
+      var p = clamp((innerHeight * 0.5 - r.top) / Math.max(1, r.height - innerHeight * 0.5), 0, 1);
+      if (Math.abs(p - last) < 0.002) return; last = p;
+      pin.style.setProperty('--p', p.toFixed(4));
+      pin.style.setProperty('--h1', band(H1, p));
+      pin.style.setProperty('--h2', band(H2, p));
+      var mins = Math.round(lerp(17 * 60 + 30, 23 * 60 + 52, p));
+      clock.textContent = ('0' + Math.floor(mins / 60)).slice(-2) + ':' + ('0' + (mins % 60)).slice(-2);
+      place.textContent = p < 0.5 ? 'Pretoria' : 'Hong Kong';
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', function () { last = -1; update(); });
+    update();
+  })();
+
+  /* =========================================================
+     8. FLASHLIGHT: contact is pitch black, the cursor finds the broken things
+     ========================================================= */
+  (function torch() {
+    var sec = document.querySelector('.contact'), t = sec && sec.querySelector('.torch');
+    if (!t) return;
+    var items = [
+      ['<s>12,000</s> <em>69</em> manual inputs', 5, 19, -4], ['a <s>1,300</s> <em>30</em> page manual', 60, 20, 3],
+      ['a free trial nobody converts', 58, 52, -2], ['ads on the TV', 82, 60, 5], ['the spreadsheet from 2009', 33, 25, 0],
+      ['a process nobody owns', 70, 68, 4], ['feedback nobody reads', 30, 92, -3], ['four people × one month', 60, 88, 2],
+      ['a workshop people sleep through', 3, 92, 0], ['a printer that hates everyone', 78, 95, -5], ['phish-bank-login.top', 82, 27, -6],
+      ['a meeting that should be an email', 70, 40, 2]
+    ];
+    if (innerWidth < 700) items = [
+      ['<s>12,000</s> <em>69</em> inputs', 6, 19, -4], ['ads on the TV', 60, 25, 5],
+      ['a process nobody owns', 4, 89, 2], ['a printer that hates you', 38, 96, -4]
+    ];
+    var out = items.map(function (it) {
+      return '<span style="left:' + it[1] + '%;top:' + it[2] + '%;--r:' + it[3] + 'deg">' + it[0] + '</span>';
+    }).join('');
+    t.querySelectorAll('.torch-words').forEach(function (el) { el.innerHTML = out; });
+    if (reduce) return;
+    var tx = 0.5, ty = 0.5, gx = 0.5, gy = 0.5, mouse = false, visible = false, t0 = performance.now();
+    if (fine) {
+      sec.addEventListener('pointermove', function (e) { var r = sec.getBoundingClientRect(); gx = (e.clientX - r.left) / r.width; gy = (e.clientY - r.top) / r.height; mouse = true; });
+      sec.addEventListener('pointerleave', function () { mouse = false; });
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(sec);
+    (function loop(now) {
+      requestAnimationFrame(loop);
+      if (!visible) return;
+      if (!mouse) { var s = (now - t0) / 1000; gx = 0.5 + 0.38 * Math.sin(s * 0.45); gy = 0.5 + 0.34 * Math.sin(s * 0.71 + 1); }
+      tx += (gx - tx) * 0.16; ty += (gy - ty) * 0.16;
+      t.style.setProperty('--tx', (tx * 100).toFixed(2) + '%'); t.style.setProperty('--ty', (ty * 100).toFixed(2) + '%');
+    })(t0);
+  })();
+
+  /* copy email: expands to show the label, morphs the icon to a tick */
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.querySelector('.btn-copy-label > span'), timer;
+    b.addEventListener('click', function () {
+      var done = function () {
+        b.classList.add('copied'); label.textContent = 'Copied'; clearTimeout(timer);
+        timer = setTimeout(function () { b.classList.remove('copied'); label.textContent = 'Copy'; }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, done); else done();
+    });
+  });
 })();

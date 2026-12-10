@@ -81,8 +81,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: fixed; inset: 0 0 auto 0; z-index: 80;
   display: flex; align-items: center; justify-content: space-between;
   padding: 1.1rem var(--pad);
-  mix-blend-mode: difference;
+  transition: inset 0.5s var(--ease), padding 0.5s var(--ease);
 }
+/* liquid glass: appears once you scroll, content bends behind it */
+.nav::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02) 60%), rgba(16,16,18,0.32);
+  backdrop-filter: blur(14px) saturate(190%) brightness(1.1); -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.05), inset 0 0 22px rgba(200,255,61,0.04), 0 12px 40px rgba(0,0,0,0.45);
+  opacity: 0; transform: scale(0.96); transition: opacity 0.4s var(--ease), transform 0.5s var(--ease);
+}
+.lg-refract .nav::before { backdrop-filter: url(#lg) blur(5px) saturate(190%) brightness(1.1); }
+.nav.is-glass { inset: 0.75rem var(--pad) auto var(--pad); padding: 0.7rem 1.4rem; }
+.nav.is-glass::before { opacity: 1; transform: none; }
 .nav-logo { font-family: var(--f-display); font-weight: 900; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
 .nav-logo span { display: inline-block; transition: transform 0.4s var(--ease); }
 .nav-links { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); list-style: none; }
@@ -106,9 +118,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex; align-items: center; gap: 0.7rem;
   padding: 1rem 1.6rem; border-radius: 999px;
   font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
-  border: 1px solid var(--line-2); transition: background 0.3s, color 0.3s, border-color 0.3s;
+  border: 1px solid var(--line-2); transition: background 0.3s, color 0.3s, border-color 0.3s, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   will-change: transform;
 }
+/* button press: shrink a little, spring back (composes with the magnetic transform) */
+.btn:active { scale: 0.96; transition: background 0.3s, color 0.3s, border-color 0.3s, scale 0.08s ease-out; }
 .btn:hover { border-color: var(--acid); color: var(--acid); }
 .btn-acid { background: var(--acid); color: var(--bg); border-color: var(--acid); font-weight: 600; }
 .btn-acid:hover { background: transparent; color: var(--acid); }
@@ -196,4 +210,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   .grain { animation: none; }
   .reveal, .split .line > span { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---------- page transitions: forward slides in from the right, back from the left ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out-left 0.28s cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in-right 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: vt-out-right; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: vt-in-left; }
+@keyframes vt-out-left { to { opacity: 0; transform: translateX(-6%); } }
+@keyframes vt-out-right { to { opacity: 0; transform: translateX(6%); } }
+@keyframes vt-in-right { from { opacity: 0; transform: translateX(8%); } }
+@keyframes vt-in-left { from { opacity: 0; transform: translateX(-8%); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

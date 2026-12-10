@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css?v=6" />
-  <link rel="stylesheet" href="assets/css/home.css?v=6" />
+  <link rel="stylesheet" href="assets/css/site.css?v=7" />
+  <link rel="stylesheet" href="assets/css/home.css?v=7" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +68,17 @@
 
     <!-- =========================== STORY =========================== -->
     <section class="story" id="squiggle" aria-label="The story so far">
+      <div class="sky" aria-hidden="true">
+        <div class="sky-pin">
+          <div class="sky-glow"></div>
+          <div class="sky-stars"></div>
+          <div class="sky-sun"></div>
+          <div class="sky-moon"></div>
+          <svg class="sky-hills" viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 220 L0 150 C 120 120, 200 90, 300 118 C 380 140, 430 96, 520 70 C 600 50, 650 84, 700 104 L 780 104 C 840 84, 900 60, 980 92 C 1060 124, 1120 136, 1200 112 C 1290 86, 1360 110, 1440 128 L 1440 220 Z"/></svg>
+          <svg class="sky-city" viewBox="0 0 1440 220" preserveAspectRatio="none"></svg>
+          <p class="sky-clock mono"><span class="sky-place">Pretoria</span> <span class="sep">/</span> <span class="sky-time">17:30</span></p>
+        </div>
+      </div>
       <svg class="squiggle" aria-hidden="true">
         <path class="squiggle-ghost" />
         <path class="squiggle-path" />
@@ -96,6 +107,7 @@
           <p class="mono">02 <span class="sep">/</span> 2023 <span class="sep">/</span> MAPO Software, Pretoria</p>
           <h3 class="stop-title">Hired as a data clerk</h3>
           <p>Every cycle, four people spent a month cross-referencing OEM price files from Ford, Mercedes and others to build Total Cost of Ownership reports. I used AI to prototype the matching logic, then linked the software to read the files directly.</p>
+          <p class="early"><span class="mono acid">Q1 2023</span> I was already building with AI before most people had tried it. In South Africa that meant no local support, models arriving months late and zero courses. I taught myself markdown prompt files by digging through forums and docs until it worked.</p>
           <p>One person uploading a file replaced four people working for a month. I automated myself out of my own job.</p>
           <p class="lever"><span class="mono acid">The result</span> Promoted to account manager inside a month.</p>
         </div>
@@ -103,6 +115,7 @@
           <div class="crunch" data-from="12000" data-to="69" aria-label="12,000 manual inputs reduced to 69">12,000</div>
           <p class="mono">manual inputs per cycle</p>
           <div class="crunch-strike mono"><s>4 people × 1 month</s> <span class="acid">→ 1 upload</span></div>
+          <p class="early-tag mono"><span class="pulse-dot"></span> using AI since Q1 2023, ahead of the curve</p>
         </div>
       </article>
 
@@ -303,17 +316,27 @@
 
     <!-- =========================== CONTACT =========================== -->
     <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="torch" aria-hidden="true">
+        <div class="torch-words torch-dim"></div>
+        <div class="torch-words torch-lit"></div>
+        <div class="torch-beam"></div>
+      </div>
       <svg class="straighten" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
         <path class="straighten-path" d="M0 60 L1000 60" />
       </svg>
       <div class="wrap contact-inner">
-        <p class="mono reveal">09 <span class="sep">/</span> Where the line goes next</p>
+        <p class="mono reveal">09 <span class="sep">/</span> Where the line goes next <span class="torch-hint">· move your light around</span></p>
         <h2 id="contact-h" class="contact-title split">
           <span class="line"><span>Got a broken</span></span>
           <span class="line"><span>thing<span class="acid">?</span></span></span>
         </h2>
         <div class="contact-actions reveal">
           <a class="btn btn-acid btn-big" href="mailto:scblyth1997@gmail.com" data-magnetic="0.4">scblyth1997@gmail.com <span class="arrow">→</span></a>
+          <button class="btn btn-copy" type="button" data-copy="scblyth1997@gmail.com" aria-label="Copy email address">
+            <svg class="ic ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+            <svg class="ic ic-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <span class="btn-copy-label"><span>Copy</span></span>
+          </button>
           <a class="btn" href="https://www.linkedin.com/in/stanley-blyth-744985b9/" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
           <a class="btn" href="https://github.com/SCBlyth97" target="_blank" rel="noopener" data-magnetic>GitHub ↗</a>
         </div>
@@ -332,7 +355,7 @@
   </footer>
 
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/site.js?v=6"></script>
-  <script src="assets/js/home.js?v=6"></script>
+  <script src="assets/js/site.js?v=7"></script>
+  <script src="assets/js/home.js?v=7"></script>
 </body>
 </html>
