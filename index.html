@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/site.css" />
   <link rel="stylesheet" href="assets/css/home.css" />
 </head>
@@ -179,46 +179,66 @@
           </h2>
         </div>
 
-        <div class="lab-grid">
-          <!-- AI speaking feedback -->
-          <article class="card card-feedback reveal" data-tilt>
-            <div class="fb">
-              <ol class="fb-steps" aria-label="Workflow: scan, combine, listen, build, check and send">
-                <li><span class="mono">01</span>Scan</li>
-                <li><span class="mono">02</span>Combine</li>
-                <li class="me"><span class="mono">03</span>Listen</li>
-                <li><span class="mono">04</span>Build</li>
-                <li class="me"><span class="mono">05</span>Check &amp; send</li>
+      </div>
+
+      <!-- LAB 01: AI speaking feedback (pinned, scroll-driven) -->
+      <div class="show show-fb" data-show>
+        <div class="show-pin">
+          <div class="wrap show-grid">
+            <div class="show-copy">
+              <p class="mono"><span class="acid">Lab 01</span> <span class="sep">/</span> Teaching, rebuilt</p>
+              <h3 class="show-title">AI speaking feedback</h3>
+              <p>I listen to every presentation and mark what each student gets wrong. Claude turns my marks into colour-coded notes that low-level readers can actually practise from. I check every page. The AI never grades anyone.</p>
+              <ol class="steps" aria-label="The workflow">
+                <li data-step="0"><span class="mono">01</span><b>Scan</b><em>students send their script</em></li>
+                <li data-step="1"><span class="mono">02</span><b>Combine</b><em>Claude merges it, colour by speaker</em></li>
+                <li data-step="2" class="me"><span class="mono">03</span><b>Listen</b><em>I mark every slip, live</em></li>
+                <li data-step="3"><span class="mono">04</span><b>Build</b><em>Claude adds fixes, sounds, swaps</em></li>
+                <li data-step="4" class="me"><span class="mono">05</span><b>Check &amp; send</b><em>I check it, they practise it</em></li>
               </ol>
-              <p class="mono fb-key"><span class="acid">Outlined</span> = me. The rest = Claude.</p>
-              <div class="fb-note" aria-label="Example of a colour-coded feedback note">
-                <p>Many student<u>s</u> <del>is</del> <ins>are</ins> mak<u>ing</u> good <mark>progress</mark> every week.</p>
-                <p class="fb-legend mono"><span><del>wrong</del> take it out</span><span><ins>right</ins> use this</span><span><mark>word</mark> practise</span><span>say<u>s</u> say the ending</span></p>
+            </div>
+            <div class="show-visual">
+              <div class="script" aria-label="Example script being marked: grammar fixes in green, words to take out in red, words to practise in yellow, endings in blue">
+                <div class="script-bar mono"><span>pitch_script.pdf</span><span class="script-time">0:00 / 1:30</span></div>
+                <div class="script-body">
+                  <p><span class="who a">A</span>Good afternoon, judge<u data-at=".55">s</u>. Today we <del data-at=".5">wants</del> <ins data-at=".7">want</ins> to show you how our app help<u data-at=".58">s</u> older patient<u data-at=".6">s</u> take the right <mark data-at=".52" data-tip="MED-i-sin">medicine</mark>.</p>
+                  <p><span class="who b">B</span>It is <del data-at=".54">more</del> cheaper than a nurse and easy to use. We think it can stop <mark data-at=".56" data-tip="NINE-tee, not nine-teen">90%</mark> of mistake<u data-at=".62">s</u> at home.</p>
+                  <p><span class="who c">C</span>Thank you for <mark data-at=".59" data-tip="LIS-ning">listening</mark>. We are happy to answer your question<u data-at=".64">s</u>.</p>
+                </div>
+                <div class="script-scan" aria-hidden="true"></div>
+                <div class="script-stamp" aria-hidden="true">✓ Checked · Sent</div>
+                <div class="script-legend mono"><span><del>wrong</del> take out</span><span><ins>right</ins> use this</span><span><mark>word</mark> practise</span><span>say<u>s</u> ending</span></div>
               </div>
+              <p class="mono show-note">Example made up for this site. No student work shown.</p>
             </div>
-            <div class="card-foot">
-              <h3>AI speaking feedback</h3>
-              <p>I listen to every student presentation and mark what they get wrong. Claude turns my marks into colour-coded notes low-level readers can practise from: their own script with grammar fixes, the exact words they mispronounced, easier swaps and timings. I check every page before it goes out. The AI never grades anyone.</p>
-            </div>
-          </article>
+          </div>
+          <div class="show-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
 
-          <!-- Homelab -->
-          <article class="card card-term reveal" data-tilt>
-            <div class="card-bar"><i></i><i></i><i></i><span class="mono">pi ~ homelab</span></div>
-            <div class="term" aria-label="Running on the Raspberry Pi: Pi-hole and self-hosted dashboards">
-              <p><span class="acid">stanley@pi</span>:~$ status</p>
-              <ul class="term-list">
-                <li><b class="ok"></b>pi-hole <span>blocks ads, whole network</span></li>
-                <li><b class="ok"></b>dashboards <span>self-hosted</span></li>
+      <!-- LAB 02: Pi-hole (pinned, live canvas) -->
+      <div class="show show-pi" data-show>
+        <div class="show-pin">
+          <div class="wrap show-grid">
+            <div class="show-copy">
+              <p class="mono"><span class="acid">Lab 02</span> <span class="sep">/</span> Homelab</p>
+              <h3 class="show-title">A Raspberry Pi that eats ads</h3>
+              <p>A tiny server on my desk running Pi-hole, so every device on the network gets ads and trackers blocked before they load. It also hosts my own dashboards.</p>
+              <ul class="pi-key mono">
+                <li><i class="k-ok"></i>allowed through</li>
+                <li><i class="k-no"></i>blocked at the Pi</li>
               </ul>
-              <p><span class="acid">stanley@pi</span>:~$ <span class="caret"></span></p>
             </div>
-            <div class="card-foot">
-              <h3>Raspberry Pi homelab</h3>
-              <p>A tiny server on my desk for self-hosting: Pi-hole blocking ads for the whole network, plus my own dashboards.</p>
+            <div class="show-visual">
+              <canvas class="pi-canvas" aria-label="Animation: requests from a phone, laptop and TV flow to the Raspberry Pi; ad and tracker requests are blocked and shatter, normal requests pass to the internet"></canvas>
             </div>
-          </article>
+          </div>
+          <div class="show-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
 
+      <div class="wrap">
+        <div class="lab-grid">
           <!-- Deutsch -->
           <a class="card card-deutsch reveal" href="german/" data-tilt>
             <div class="flash" aria-hidden="true">
