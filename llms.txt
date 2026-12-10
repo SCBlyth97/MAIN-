@@ -1,0 +1,29 @@
+# Stanley Blyth
+
+> Problem solver with a builder's instinct, based in Hong Kong and from South Africa. Automated a four-person, month-long data process into a single upload, turned a 90-day free trial into 70% paid conversion, and builds AI workflows and homelab projects for fun.
+
+## About
+- Product-minded generalist: data, sales, training design and AI tooling.
+- Early AI adopter: building with AI since Q1 2023, self-taught before courses existed.
+- Currently at IVE (Hong Kong), where he designs workshops (35+ a month, around 700 learners at peak) and built an AI speaking-feedback workflow with Claude. A teacher checks every page and the AI never grades.
+- Degrees by distance learning from UNISA: BA Environmental Management, PGCE (Cum Laude).
+
+## Selected work
+- [MAPO case study](https://stanleyblyth.com/case-studies.html): Hired as a data clerk. Cut manual inputs per cycle from about 12,000 to 69, replaced a four-person month with one upload, promoted to account manager within a month. Designed a 90-day demo that converted 70% of users and signed nine dealerships.
+- [Career](https://stanleyblyth.com/career.html): full experience, education and toolkit.
+- [Deutsch](https://stanleyblyth.com/german/): a German flashcard app he built for himself (spaced repetition, streaks, cloud sync).
+- Homelab: Raspberry Pi running Pi-hole (network-wide ad, tracker and malicious-domain blocking) and self-hosted dashboards.
+- This site: built with Claude Code in plain HTML, CSS and JavaScript, on GitHub Pages with Cloudflare.
+
+## Good fit for
+- Interesting problems where something is broken and needs a practical fix.
+
+## Key facts
+- Tools: Claude Code, Supabase, GitHub, Cloudflare, Notion, Raspberry Pi, Pi-hole, Canva, Microsoft 365.
+- Currently learning German.
+
+## Contact
+- Website: https://stanleyblyth.com
+- LinkedIn: https://www.linkedin.com/in/stanley-blyth-744985b9/
+- GitHub: https://github.com/SCBlyth97
+- Email: scblyth1997@gmail.com

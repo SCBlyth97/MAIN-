@@ -68,8 +68,9 @@
       var strength = parseFloat(el.getAttribute('data-magnetic')) || 0.35;
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
-        var x = (e.clientX - r.left - r.width / 2) * strength;
-        var y = (e.clientY - r.top - r.height / 2) * strength;
+        // lean toward the cursor, max 10px
+        var x = Math.max(-10, Math.min(10, (e.clientX - r.left - r.width / 2) * strength));
+        var y = Math.max(-10, Math.min(10, (e.clientY - r.top - r.height / 2) * strength));
         el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       });
       el.addEventListener('pointerleave', function () {
@@ -79,6 +80,31 @@
       });
     });
   }
+
+  /* ---- liquid glass nav ---- */
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    // Chromium can refract the backdrop through an SVG filter; others keep the frosted glass
+    if (/Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url(#lg)')) {
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+      svg.style.position = 'absolute';
+      svg.innerHTML = '<filter id="lg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>';
+      document.body.appendChild(svg);
+      document.documentElement.classList.add('lg-refract');
+    }
+    var glass = function () { nav.classList.toggle('is-glass', window.scrollY > 60); };
+    addEventListener('scroll', glass, { passive: true }); glass();
+  }
+
+  /* ---- back navigation slides the other way ---- */
+  addEventListener('pagereveal', function (e) {
+    try {
+      var a = window.navigation && navigation.activation;
+      if (e.viewTransition && a && a.navigationType === 'traverse' && a.from && a.entry && a.entry.index < a.from.index) e.viewTransition.types.add('back');
+    } catch (err) {}
+  });
 
   /* ---- year ---- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
