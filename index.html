@@ -180,40 +180,42 @@
         </div>
 
         <div class="lab-grid">
-          <!-- Homelab -->
-          <article class="card card-term reveal" data-tilt>
-            <div class="card-bar"><i></i><i></i><i></i><span class="mono">pi5 ~ homelab</span></div>
-            <div class="term" aria-label="Services running on the homelab: Docker, Ollama, n8n, Plex, Cloudflare Tunnel, Twingate">
-              <p><span class="acid">stanley@pi5</span>:~$ docker ps --format "{{.Names}}"</p>
-              <ul class="term-list">
-                <li><b class="ok"></b>ollama <span>local LLMs</span></li>
-                <li><b class="ok"></b>n8n <span>automations</span></li>
-                <li><b class="ok"></b>plex <span>media</span></li>
-                <li><b class="ok"></b>cloudflared <span>tunnel</span></li>
-                <li><b class="ok"></b>twingate <span>remote access</span></li>
-              </ul>
-              <p><span class="acid">stanley@pi5</span>:~$ <span class="caret"></span></p>
+          <!-- AI speaking feedback -->
+          <article class="card card-feedback reveal" data-tilt>
+            <div class="fb">
+              <ol class="fb-steps" aria-label="Workflow: scan, combine, listen, build, check and send">
+                <li><span class="mono">01</span>Scan</li>
+                <li><span class="mono">02</span>Combine</li>
+                <li class="me"><span class="mono">03</span>Listen</li>
+                <li><span class="mono">04</span>Build</li>
+                <li class="me"><span class="mono">05</span>Check &amp; send</li>
+              </ol>
+              <p class="mono fb-key"><span class="acid">Outlined</span> = me. The rest = Claude.</p>
+              <div class="fb-note" aria-label="Example of a colour-coded feedback note">
+                <p>Many student<u>s</u> <del>is</del> <ins>are</ins> mak<u>ing</u> good <mark>progress</mark> every week.</p>
+                <p class="fb-legend mono"><span><del>wrong</del> take it out</span><span><ins>right</ins> use this</span><span><mark>word</mark> practise</span><span>say<u>s</u> say the ending</span></p>
+              </div>
             </div>
             <div class="card-foot">
-              <h3>Raspberry Pi 5 homelab</h3>
-              <p>A tiny server on my desk running Docker, local AI models, automations and media, reachable from anywhere.</p>
+              <h3>AI speaking feedback</h3>
+              <p>I listen to every student presentation and mark what they get wrong. Claude turns my marks into colour-coded notes low-level readers can practise from: their own script with grammar fixes, the exact words they mispronounced, easier swaps and timings. I check every page before it goes out. The AI never grades anyone.</p>
             </div>
           </article>
 
-          <!-- Pipeline -->
-          <article class="card card-pipe reveal" data-tilt>
-            <div class="pipe" aria-label="Pipeline: Whisper, then Ollama, then Notion, then Gmail">
-              <div class="pipe-node"><span class="mono">01</span>Whisper</div>
-              <div class="pipe-link"><i></i></div>
-              <div class="pipe-node"><span class="mono">02</span>Ollama</div>
-              <div class="pipe-link"><i></i></div>
-              <div class="pipe-node"><span class="mono">03</span>Notion</div>
-              <div class="pipe-link"><i></i></div>
-              <div class="pipe-node"><span class="mono">04</span>Gmail</div>
+          <!-- Homelab -->
+          <article class="card card-term reveal" data-tilt>
+            <div class="card-bar"><i></i><i></i><i></i><span class="mono">pi ~ homelab</span></div>
+            <div class="term" aria-label="Running on the Raspberry Pi: Pi-hole and self-hosted dashboards">
+              <p><span class="acid">stanley@pi</span>:~$ status</p>
+              <ul class="term-list">
+                <li><b class="ok"></b>pi-hole <span>blocks ads, whole network</span></li>
+                <li><b class="ok"></b>dashboards <span>self-hosted</span></li>
+              </ul>
+              <p><span class="acid">stanley@pi</span>:~$ <span class="caret"></span></p>
             </div>
             <div class="card-foot">
-              <h3>Voice to inbox</h3>
-              <p>An n8n pipeline: audio gets transcribed by Whisper, worked over by a local model in Ollama, filed in Notion and sent on through Gmail.</p>
+              <h3>Raspberry Pi homelab</h3>
+              <p>A tiny server on my desk for self-hosting: Pi-hole blocking ads for the whole network, plus my own dashboards.</p>
             </div>
           </article>
 
@@ -235,7 +237,7 @@
             </div>
             <div class="card-foot">
               <h3>This site <span class="arrow">↗</span></h3>
-              <p>Designed and built with Claude Code. Plain HTML, CSS and JavaScript on GitHub Pages. Source is on GitHub.</p>
+              <p>Designed and built with Claude Code. Plain HTML, CSS and JavaScript, hosted on GitHub Pages with Cloudflare in front. Source is on GitHub.</p>
             </div>
           </a>
         </div>
@@ -243,12 +245,12 @@
 
       <div class="marquee" aria-label="Tools I use">
         <div class="marquee-row">
-          <span>Claude Code</span><span>n8n</span><span>Docker</span><span>Ollama</span><span>Raspberry Pi</span><span>Supabase</span><span>GitHub</span><span>Cloudflare</span><span>Notion</span>
-          <span>Claude Code</span><span>n8n</span><span>Docker</span><span>Ollama</span><span>Raspberry Pi</span><span>Supabase</span><span>GitHub</span><span>Cloudflare</span><span>Notion</span>
+          <span>Claude Code</span><span>Raspberry Pi</span><span>Pi-hole</span><span>Self-hosting</span><span>Supabase</span><span>GitHub</span><span>Cloudflare</span><span>Notion</span>
+          <span>Claude Code</span><span>Raspberry Pi</span><span>Pi-hole</span><span>Self-hosting</span><span>Supabase</span><span>GitHub</span><span>Cloudflare</span><span>Notion</span>
         </div>
         <div class="marquee-row marquee-rev">
-          <span>CRM from scratch</span><span>M365 migration</span><span>Workshop design</span><span>Infographics</span><span>Canva</span><span>Anthropic AI Fluency</span><span>Product demos</span>
-          <span>CRM from scratch</span><span>M365 migration</span><span>Workshop design</span><span>Infographics</span><span>Canva</span><span>Anthropic AI Fluency</span><span>Product demos</span>
+          <span>CRM from scratch</span><span>M365 migration</span><span>AI feedback workflows</span><span>Workshop design</span><span>Infographics</span><span>Canva</span><span>Anthropic AI Fluency</span><span>Product demos</span>
+          <span>CRM from scratch</span><span>M365 migration</span><span>AI feedback workflows</span><span>Workshop design</span><span>Infographics</span><span>Canva</span><span>Anthropic AI Fluency</span><span>Product demos</span>
         </div>
       </div>
     </section>
