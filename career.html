@@ -5,66 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Career · Stanley Blyth</title>
   <meta name="description" content="The long version: Stanley Blyth's career, from hospitality to a software startup to vocational education in Hong Kong." />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#f5f6f8" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="Career · Stanley Blyth" />
   <meta property="og:image" content="https://stanleyblyth.com/assets/img/og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css?v=8" />
   <style>
     .career-hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: end; }
-    .career-hero img { width: 100%; max-width: 360px; margin-left: auto; border-radius: 18px; filter: grayscale(1) contrast(1.05); border: 1px solid var(--line); }
-    @media (max-width: 820px) { .career-hero { grid-template-columns: 1fr; } .career-hero img { max-width: 220px; margin-left: 0; } }
-    .role { padding: 2.4rem 0; border-top: 1px solid var(--line); }
+    .career-hero figure { width: 100%; max-width: 300px; margin-left: auto; }
+    .career-hero img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 25%; border-radius: 2px; }
+    @media (max-width: 820px) { .career-hero { grid-template-columns: 1fr; } .career-hero figure { max-width: 200px; margin-left: 0; } }
+    .role { padding: 2.4rem 0; border-top: 1px solid var(--rule); }
     .role:first-of-type { border-top: 0; padding-top: 0; }
-    .role-meta { margin-bottom: 0.6rem; }
+    .role-meta { margin-bottom: 0.5rem; color: var(--blue); font-weight: 600; }
     .role h3 { margin-top: 0 !important; font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important; }
     .role .org { color: var(--ink); margin-bottom: 1rem; }
+    .yr { margin-left: 0.6rem; font-weight: 500; color: var(--ink-3); font-size: 0.95rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .chips span { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.04em; padding: 0.45rem 0.8rem; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); }
+    .chips span { font-size: 0.92rem; padding: 0.35rem 0.7rem; background: var(--paper-2); border-radius: 3px; color: var(--ink); }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="grain" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Main">
-    <a href="./" class="nav-logo" aria-label="Stanley Blyth, home">SB<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="./#squiggle">Story</a></li>
-      <li><a href="./#lab">Lab</a></li>
-      <li class="hide-sm"><a href="career.html" aria-current="page">Career</a></li>
-      <li><a href="./#contact">Contact</a></li>
-    </ul>
+    <div class="wrap nav-inner">
+      <a href="./" class="nav-logo">Stanley Blyth</a>
+      <ul class="nav-links">
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#lab">Lab</a></li>
+        <li class="hide-sm"><a href="career.html" aria-current="page">Career</a></li>
+        <li><a href="./#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
   <main id="main">
     <header class="page-hero">
       <div class="wrap career-hero">
         <div>
-          <p class="mono reveal">Career <span style="color:var(--ink-3)">/</span> The long version</p>
-          <h1 class="split" aria-label="The long version.">
-            <span class="line"><span>The long</span></span>
-            <span class="line"><span>version<span class="acid">.</span></span></span>
-          </h1>
-          <p class="lede reveal">Product-minded problem solver. I do my best work in small teams with real stakes, fast feedback and a broken thing to fix.</p>
+          
+          <h1>The long version</h1>
+          <p class="lede">Product-minded problem solver. I do my best work in small teams with real stakes, fast feedback and a broken thing to fix.</p>
         </div>
-        <img class="reveal" src="assets/img/portrait.webp" alt="Portrait of Stanley Blyth" width="720" height="894" loading="eager" />
+        <figure class="crop"><img src="assets/img/portrait.webp" alt="Portrait of Stanley Blyth" width="720" height="894" loading="eager" /></figure>
       </div>
     </header>
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Highlights</p>
+        <p class="block-label">Highlights</p>
         <div class="prose">
-          <h2 class="reveal">The numbers first.</h2>
-          <div class="big-stat reveal">
-            <div><b>12,000 → 69</b><span>manual inputs per reporting cycle at MAPO, then close to zero</span></div>
+          <h2>What changed where I worked</h2>
+          <div class="stat-row">
+            <div><b><s>12,000</s>69</b><span>manual inputs per reporting cycle at MAPO, then close to zero</span></div>
             <div><b>70%</b><span>demo-to-paid conversion from a 90-day trial I designed</span></div>
-            <div><b>1 → 9</b><span>one manager said no, the group owner signed nine dealerships</span></div>
-            <div><b>1,300 → 30</b><span>pages of course docs turned into a comic students read</span></div>
+            <div><b><s>1</s>9</b><span>one manager said no, the group owner signed nine dealerships</span></div>
+            <div><b><s>1,300</s>30</b><span>pages of course docs turned into a comic students read</span></div>
             <div><b>35+</b><span>workshops a month, around 700 learners at peak</span></div>
             <div><b>1 month</b><span>from data clerk to account manager</span></div>
           </div>
@@ -74,11 +74,11 @@
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Experience</p>
+        <p class="block-label">Experience</p>
         <div class="prose">
 
-          <article class="role reveal">
-            <p class="mono role-meta">Mar 2025 to now <span style="color:var(--ink-3)">/</span> Hong Kong</p>
+          <article class="role">
+            <p class="role-meta">Mar 2025 to now, Hong Kong</p>
             <h3>Assistant Lecturer &amp; Project Coordinator</h3>
             <p class="org">Hong Kong Institute of Vocational Education (IVE), VTC</p>
             <ul>
@@ -91,8 +91,8 @@
             </ul>
           </article>
 
-          <article class="role reveal">
-            <p class="mono role-meta">Jul 2023 to Mar 2025 <span style="color:var(--ink-3)">/</span> Hong Kong</p>
+          <article class="role">
+            <p class="role-meta">Jul 2023 to Mar 2025, Hong Kong</p>
             <h3>NET Teacher</h3>
             <p class="org">Babington Education</p>
             <ul>
@@ -102,8 +102,8 @@
             </ul>
           </article>
 
-          <article class="role reveal">
-            <p class="mono role-meta">Feb 2023 to Jul 2023 <span style="color:var(--ink-3)">/</span> Pretoria, South Africa</p>
+          <article class="role">
+            <p class="role-meta">Feb 2023 to Jul 2023, Pretoria, South Africa</p>
             <h3>Data Clerk → Account Manager</h3>
             <p class="org">MAPO Software Solutions, automotive software start-up</p>
             <ul>
@@ -114,11 +114,11 @@
               <li>Brokered a partnership between two clients that led to 100+ vehicles purchased and referrals back to MAPO.</li>
               <li>Led the Microsoft 365 migration, built a CRM from scratch and demoed live to OEMs at industry conventions.</li>
             </ul>
-            <p><a class="acid" href="case-studies.html">Read the full MAPO story →</a></p>
+            <p><a href="case-studies.html">Read the full MAPO story</a></p>
           </article>
 
-          <article class="role reveal">
-            <p class="mono role-meta">2020 to 2023 <span style="color:var(--ink-3)">/</span> South Africa</p>
+          <article class="role">
+            <p class="role-meta">2020 to 2023, South Africa</p>
             <h3>Bartender → Floor Manager</h3>
             <p class="org">Hospitality</p>
             <ul>
@@ -132,50 +132,51 @@
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Education</p>
+        <p class="block-label">Education</p>
         <div class="prose">
-          <h3 class="reveal" style="margin-top:0">PGCE, Cum Laude <span class="mono" style="margin-left:0.6rem">2022</span></h3>
-          <p class="reveal">Postgraduate Certificate in Education, Biology and Geography. University of South Africa (UNISA).</p>
-          <h3 class="reveal">BA Environmental Management <span class="mono" style="margin-left:0.6rem">2017 to 2020</span></h3>
-          <p class="reveal">University of South Africa (UNISA). Ecology, land management, policy and systems thinking.</p>
-          <p class="reveal">Both degrees by distance learning. No lectures, no tutorial groups, just the material and a deadline.</p>
+          <!-- TODO(Stanley): master's degree goes first here: <h3 style="margin-top:0">[Degree] <span class="yr">[year]</span></h3><p>[University]. [One line on what it covered.]</p> -->
+          <h3 style="margin-top:0">PGCE, Cum Laude <span class="yr">2022</span></h3>
+          <p>Postgraduate Certificate in Education, Biology and Geography. University of South Africa (UNISA).</p>
+          <h3>BA Environmental Management <span class="yr">2017 to 2020</span></h3>
+          <p>University of South Africa (UNISA). Ecology, land management, policy and systems thinking.</p>
+          <p>Both by distance learning. No lectures, no tutorial groups, just the material and a deadline.</p>
         </div>
       </div>
     </section>
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Toolkit</p>
+        <p class="block-label">Toolkit</p>
         <div class="prose">
-          <h3 class="reveal" style="margin-top:0">Build &amp; automate</h3>
-          <div class="chips reveal"><span>Claude Code</span><span>Raspberry Pi</span><span>Pi-hole</span><span>Self-hosted dashboards</span><span>Supabase</span><span>Cloudflare</span><span>GitHub &amp; Pages</span><span>Anthropic AI Fluency</span></div>
-          <h3 class="reveal">Business &amp; ops</h3>
-          <div class="chips reveal"><span>CRM design</span><span>Microsoft 365 migration</span><span>Google Workspace</span><span>Product demos</span><span>Proposals &amp; policy</span><span>TCO reporting</span></div>
-          <h3 class="reveal">Communication &amp; design</h3>
-          <div class="chips reveal"><span>Workshop design</span><span>Curriculum design</span><span>Infographics</span><span>Canva</span><span>TEFL</span><span>Read Write Inc.</span><span>SEN support</span></div>
+          <h3 style="margin-top:0">Build &amp; automate</h3>
+          <div class="chips"><span>Claude Code</span><span>Raspberry Pi</span><span>Pi-hole</span><span>Self-hosted dashboards</span><span>Supabase</span><span>Cloudflare</span><span>GitHub &amp; Pages</span><span>Anthropic AI Fluency</span></div>
+          <h3>Business &amp; ops</h3>
+          <div class="chips"><span>CRM design</span><span>Microsoft 365 migration</span><span>Google Workspace</span><span>Product demos</span><span>Proposals &amp; policy</span><span>TCO reporting</span></div>
+          <h3>Communication &amp; design</h3>
+          <div class="chips"><span>Workshop design</span><span>Curriculum design</span><span>Infographics</span><span>Canva</span><span>TEFL</span><span>Read Write Inc.</span><span>SEN support</span></div>
         </div>
       </div>
     </section>
 
     <section class="cta-band">
       <div class="wrap">
-        <h2 class="split"><span class="line"><span>Let's talk<span class="acid">.</span></span></span></h2>
-        <a class="btn btn-acid" href="mailto:scblyth1997@gmail.com" data-magnetic>scblyth1997@gmail.com <span class="arrow">→</span></a>
+        <h2>Got a slow thing that needs cutting?</h2>
+        <a class="btn" href="mailto:scblyth1997@gmail.com">scblyth1997@gmail.com</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer mono">
-    <span>© <span data-year>2026</span> Stanley Blyth</span>
-    <ul>
-      <li><a href="./">Home</a></li>
-      <li><a href="case-studies.html">MAPO case study</a></li>
-      <li><a href="german/">Deutsch</a></li>
-    </ul>
-    <a href="#main">Back to top ↑</a>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> Stanley Blyth</span>
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="case-studies.html">MAPO case study</a></li>
+        <li><a href="german/">Deutsch</a></li>
+      </ul>
+    </div>
   </footer>
 
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/site.js?v=7"></script>
+  <script src="assets/js/site.js?v=8"></script>
 </body>
 </html>

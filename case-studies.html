@@ -5,47 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MAPO case study · Stanley Blyth</title>
   <meta name="description" content="How Stanley Blyth automated a four-person month into one upload and designed a 90-day trial that converted around 70% of demo users at MAPO Software Solutions." />
-  <meta name="theme-color" content="#0b0b0c" />
+  <meta name="theme-color" content="#f5f6f8" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="MAPO case study · Stanley Blyth" />
   <meta property="og:image" content="https://stanleyblyth.com/assets/img/og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/site.css?v=7" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css?v=8" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="grain" aria-hidden="true"></div>
 
   <nav class="nav" aria-label="Main">
-    <a href="./" class="nav-logo" aria-label="Stanley Blyth, home">SB<span>.</span></a>
-    <ul class="nav-links">
-      <li><a href="./#squiggle">Story</a></li>
-      <li><a href="./#lab">Lab</a></li>
-      <li class="hide-sm"><a href="career.html">Career</a></li>
-      <li><a href="./#contact">Contact</a></li>
-    </ul>
+    <div class="wrap nav-inner">
+      <a href="./" class="nav-logo">Stanley Blyth</a>
+      <ul class="nav-links">
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#lab">Lab</a></li>
+        <li class="hide-sm"><a href="career.html">Career</a></li>
+        <li><a href="./#contact">Contact</a></li>
+      </ul>
+    </div>
   </nav>
 
   <main id="main">
     <header class="page-hero">
       <div class="wrap">
-        <p class="mono reveal">Case study <span style="color:var(--ink-3)">/</span> MAPO Software Solutions <span style="color:var(--ink-3)">/</span> 2023</p>
-        <h1 class="split" aria-label="Two wins and a promotion.">
-          <span class="line"><span>Two wins</span></span>
-          <span class="line"><span>and a</span></span>
-          <span class="line"><span>promotion<span class="acid">.</span></span></span>
-        </h1>
-        <p class="lede reveal">Six months at an automotive software start-up in Pretoria. Hired as a data clerk, promoted inside a month, then rebuilt how the company sold.</p>
+        <p class="page-kicker">Case study: MAPO Software Solutions, 2023</p>
+        <h1>Two wins and a promotion</h1>
+        <p class="lede">Six months at an automotive software start-up in Pretoria. Hired as a data clerk, promoted inside a month, then rebuilt how the company sold.</p>
       </div>
     </header>
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Context</p>
-        <div class="prose reveal">
-          <h2>A small team moving fast.</h2>
+        <p class="block-label">Context</p>
+        <div class="prose">
+          <h2>A small automotive software team</h2>
           <p>MAPO built fleet management and Total Cost of Ownership software for automotive dealers and OEMs. Clients were dealership groups across South Africa, with OEM relationships spanning Ford, Mercedes, the Stellantis group, Jaguar Land Rover, Volkswagen, Renault and others.</p>
           <p>The product worked. The company was small, so job descriptions were loose and everyone did whatever needed doing.</p>
         </div>
@@ -54,21 +51,21 @@
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Win 01 <span style="color:var(--ink-3)">/</span> Automation</p>
+        <p class="block-label">Win 01, Automation</p>
         <div class="prose">
-          <h2 class="reveal">Four people, one month. Then one file.</h2>
-          <div class="big-stat reveal">
+          <h2>Four people's month, cut to one upload</h2>
+          <div class="stat-row">
             <div><b>12,000</b><span>manual data inputs per cycle, before</span></div>
             <div><b>69</b><span>after the first fix</span></div>
             <div><b>1 upload</b><span>after linking the software to the files</span></div>
           </div>
-          <h3 class="reveal">The problem</h3>
-          <p class="reveal">Each cycle, OEMs sent Excel files listing parts and prices. Every manufacturer used a different format. Four people spent a whole month cross-referencing those files against existing records to find which parts hadn't been replaced yet, about 12,000 data points, all by hand.</p>
-          <h3 class="reveal">What I did</h3>
-          <p class="reveal">I used AI to prototype the Excel formula logic for the cross-referencing. That took the manual inputs from roughly 12,000 to 69. Then I removed most of what was left by linking the software to read the incoming files directly, whatever their layout.</p>
-          <p class="reveal">One person uploading a file replaced four people working for a month.</p>
-          <blockquote class="reveal">I automated myself out of my original job. My manager promoted me.</blockquote>
-          <ul class="reveal">
+          <h3>The problem</h3>
+          <p>Each cycle, OEMs sent Excel files listing parts and prices. Every manufacturer used a different format. Four people spent a whole month cross-referencing those files against existing records to find which parts hadn't been replaced yet, about 12,000 data points, all by hand.</p>
+          <h3>What I did</h3>
+          <p>I used AI to prototype the Excel formula logic for the cross-referencing. That took the manual inputs from roughly 12,000 to 69. Then I removed most of what was left by linking the software to read the incoming files directly, whatever their layout.</p>
+          <p>One person uploading a file replaced four people working for a month.</p>
+          <blockquote>I automated myself out of my original job. My manager promoted me.</blockquote>
+          <ul>
             <li><strong>Cross-referencing automated:</strong> incoming OEM files compared against records, only unreplaced parts carried forward.</li>
             <li><strong>Format-agnostic:</strong> reads every OEM's file structure without manual reformatting.</li>
             <li><strong>Built in the first month,</strong> leading to promotion to account manager.</li>
@@ -79,22 +76,22 @@
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Win 02 <span style="color:var(--ink-3)">/</span> Strategy</p>
+        <p class="block-label">Win 02, Strategy</p>
         <div class="prose">
-          <h2 class="reveal">The 90-day trial. 70% conversion.</h2>
-          <div class="big-stat reveal">
+          <h2>A 90-day trial that converted 70%</h2>
+          <div class="stat-row">
             <div><b>70%</b><span>of demo users converted to paid</span></div>
             <div><b>9</b><span>dealerships signed after one manager said no</span></div>
             <div><b>100+</b><span>vehicles from a client-to-client partnership</span></div>
           </div>
-          <h3 class="reveal">The problem</h3>
-          <p class="reveal">After the promotion I took over the sales pipeline, and it was slow. Visiting dealerships made the reason clear. Clients weren't refusing the product. The automotive sector was still recovering from COVID, managers were cautious with budgets, and nobody had seen the system working on their own data.</p>
-          <h3 class="reveal">What I did</h3>
-          <p class="reveal">I proposed a 90-day demo mode: full access, free, using the client's own data. When the 90 days ran out, access ended unless they converted. The idea came from outside automotive software. Steam and free-to-play games like Dota, plus SaaS free tiers, all remove the friction at first contact and let the product prove itself. The hard cutoff is what brings the pressure back.</p>
-          <p class="reveal">For price-sensitive clients I negotiated value-for-access deals: discounts in exchange for data access or introductions to key contacts.</p>
-          <blockquote class="reveal">The product closes the deal. The demo just has to get them there.</blockquote>
-          <h3 class="reveal">Results</h3>
-          <ul class="reveal">
+          <h3>The problem</h3>
+          <p>After the promotion I took over the sales pipeline, and it was slow. Visiting dealerships made the reason clear. Clients weren't refusing the product. The automotive sector was still recovering from COVID, managers were cautious with budgets, and nobody had seen the system working on their own data.</p>
+          <h3>What I did</h3>
+          <p>I proposed a 90-day demo mode: full access, free, using the client's own data. When the 90 days ran out, access ended unless they converted. The idea came from outside automotive software. Steam and free-to-play games like Dota, plus SaaS free tiers, all remove the friction at first contact and let the product prove itself. The hard cutoff is what brings the pressure back.</p>
+          <p>For price-sensitive clients I negotiated value-for-access deals: discounts in exchange for data access or introductions to key contacts.</p>
+          <blockquote>The product closes the deal. The demo just has to get them there.</blockquote>
+          <h3>Results</h3>
+          <ul>
             <li><strong>~70% demo-to-paid conversion</strong> across the trial cohort.</li>
             <li><strong>One no became nine yeses.</strong> A dealership manager declined at the end of his trial. I used the relationship to reach the group owner, who signed all nine dealerships.</li>
             <li><strong>A partnership deal.</strong> One client needed fleet management, which MAPO didn't offer. I connected them with another MAPO client who did. Result: 100+ vehicles purchased, stronger relationships on both sides and referrals back to MAPO.</li>
@@ -105,9 +102,9 @@
 
     <section class="block">
       <div class="wrap block-grid">
-        <p class="mono">Alongside</p>
-        <div class="prose reveal">
-          <h2>Everything else that needed doing.</h2>
+        <p class="block-label">Alongside</p>
+        <div class="prose">
+          <h2>Other work at MAPO</h2>
           <ul>
             <li><strong>Microsoft 365 migration:</strong> led the company-wide move, including Teams, SharePoint and standard internal workflows.</li>
             <li><strong>CRM from scratch:</strong> structured the client base and pipeline into something the team actually used.</li>
@@ -120,23 +117,23 @@
 
     <section class="cta-band">
       <div class="wrap">
-        <h2 class="split"><span class="line"><span>Got a broken</span></span><span class="line"><span>thing<span class="acid">?</span></span></span></h2>
-        <a class="btn btn-acid" href="mailto:scblyth1997@gmail.com" data-magnetic>scblyth1997@gmail.com <span class="arrow">→</span></a>
+        <h2>Got a slow thing that needs cutting?</h2>
+        <a class="btn" href="mailto:scblyth1997@gmail.com">scblyth1997@gmail.com</a>
       </div>
     </section>
   </main>
 
-  <footer class="footer mono">
-    <span>© <span data-year>2026</span> Stanley Blyth</span>
-    <ul>
-      <li><a href="./">Home</a></li>
-      <li><a href="career.html">Career</a></li>
-      <li><a href="german/">Deutsch</a></li>
-    </ul>
-    <a href="#main">Back to top ↑</a>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span data-year>2026</span> Stanley Blyth</span>
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="career.html">Career</a></li>
+        <li><a href="german/">Deutsch</a></li>
+      </ul>
+    </div>
   </footer>
 
-  <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/site.js?v=7"></script>
+  <script src="assets/js/site.js?v=8"></script>
 </body>
 </html>
